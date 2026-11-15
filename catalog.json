@@ -124114,7 +124114,7 @@
         "Windows"
       ],
       "artifact_type": "lol-standalone-client-content",
-      "timestamp": "",
+      "timestamp": "2026-11-10T16:26:10+00:00",
       "size": 0
     },
     "53ABF3CCB14D1409": {
@@ -178403,6 +178403,18 @@
       "timestamp": "2020-05-07T01:17:07+00:00",
       "size": 2241025
     },
+    "7F5FF793D27ABDC1": {
+      "version": "7F5FF793D27ABDC1",
+      "realms": [
+        "LOLTMNT99"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "lol-standalone-client-content",
+      "timestamp": "2023-09-27T04:16:34+00:00",
+      "size": 20369787
+    },
     "7F6B54A9B6B75657": {
       "version": "10.1.3024165",
       "realms": [
@@ -221392,7 +221404,7 @@
         "Mac"
       ],
       "artifact_type": "lol-game-client",
-      "timestamp": "",
+      "timestamp": "2026-11-10T16:25:59+00:00",
       "size": 0
     },
     "A202AFB3ADB4E81F": {
@@ -232735,6 +232747,30 @@
       "artifact_type": "lol-standalone-client-pbe",
       "timestamp": "2023-11-28T13:20:16+00:00",
       "size": 33082
+    },
+    "ABBDC770B11A3943": {
+      "version": "9.18.28XXXXX",
+      "realms": [
+        "BR1",
+        "EUN1",
+        "EUW1",
+        "JP1",
+        "KR",
+        "LA1",
+        "LA2",
+        "NA1",
+        "OC1",
+        "PBE1",
+        "RU",
+        "TR1"
+      ],
+      "platforms": [
+        "Mac",
+        "Windows"
+      ],
+      "artifact_type": "lol-standalone-client-content",
+      "timestamp": "2019-09-06T01:14:26+00:00",
+      "size": 8724568
     },
     "ABBFCA210047769B": {
       "version": "9.17.2867872",
@@ -306644,7 +306680,7 @@
         "Windows"
       ],
       "artifact_type": "lol-game-client",
-      "timestamp": "",
+      "timestamp": "2026-11-10T16:26:00+00:00",
       "size": 0
     },
     "E98C74218DECA81A": {
