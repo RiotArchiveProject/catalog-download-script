@@ -336340,6 +336340,18 @@
     }
   },
   "teamfighttactics": {
+    "006B8A38EBD4A11F": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-11-22T01:32:12+00:00",
+      "size": 3979934
+    },
     "00DA86F9EE2877C5": {
       "version": "rls-18.7.0.5924181.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -336438,6 +336450,18 @@
       "timestamp": "2026-09-03T23:39:29+00:00",
       "size": 298604
     },
+    "04F0B19D40A85269": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-11-22T01:32:10+00:00",
+      "size": 3985017
+    },
     "05284905A142E799": {
       "version": "rls-18.7.0.5935431.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -336461,6 +336485,18 @@
       "artifact_type": "client",
       "timestamp": "2026-08-07T18:41:16+00:00",
       "size": 342695
+    },
+    "061770BCC4E7DB5C": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-11-22T01:32:13+00:00",
+      "size": 5984678
     },
     "06799B9804BC00B7": {
       "version": "rls-18.3.0.5572723.Set18.Shipping.live",
@@ -336726,6 +336762,18 @@
       "artifact_type": "client",
       "timestamp": "2026-11-18T23:16:13+00:00",
       "size": 765182
+    },
+    "0E73F578145725FA": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-11-22T01:32:11+00:00",
+      "size": 2386270
     },
     "0E8DD3376B2B27F3": {
       "version": "rls-18.7.0.5951209.Set18FullPC.Shipping.pbe",
@@ -337049,6 +337097,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-08-04T18:42:17+00:00",
       "size": 309064
+    },
+    "18662B854FA41EFF": {
+      "version": "rls-19.1.0.6013636.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-11-21T19:10:29+00:00",
+      "size": 3980613
     },
     "18F89CC46A43EFB8": {
       "version": "rls-18.4.0.5509638.Set18FullPC.Shipping.pbe",
@@ -337546,6 +337606,18 @@
       "timestamp": "2026-08-11T20:41:55+00:00",
       "size": 410720
     },
+    "281968AA0B638ACB": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-11-22T01:47:33+00:00",
+      "size": 5982819
+    },
     "28E0A4684F6F3754": {
       "version": "rls-18.1.0.5392842.Set18.Shipping.live",
       "realms": [
@@ -337583,6 +337655,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-09-29T18:14:30+00:00",
       "size": 356582
+    },
+    "29E45E2068F284FC": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-11-22T01:47:35+00:00",
+      "size": 2386647
     },
     "2A2AAB34D226996D": {
       "version": "rls-18.6.0.5751656.Set18FullPC.Shipping.pbe",
@@ -337779,6 +337863,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-08-03T18:43:29+00:00",
       "size": 298686
+    },
+    "309CE21FDCAD684F": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-11-22T01:32:08+00:00",
+      "size": 2387170
     },
     "310B88054F974B2C": {
       "version": "rls-18.7.0.5941759.Set18FullPC.Shipping.pbe",
@@ -339078,6 +339174,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-11-17T19:40:26+00:00",
       "size": 557982
+    },
+    "55BF457300AAC8B8": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-11-22T01:32:15+00:00",
+      "size": 2548600
     },
     "56B951CA32FB2E8D": {
       "version": "rls-18.5.0.5757307.Set18FullPC.Shipping.live",
@@ -340483,6 +340591,18 @@
       "timestamp": "2026-09-28T20:23:39+00:00",
       "size": 321192
     },
+    "8CBC9BEAC7CB1DB2": {
+      "version": "rls-19.1.0.6013636.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-11-21T19:10:31+00:00",
+      "size": 2546647
+    },
     "8DBF57DE554B254D": {
       "version": "rls-18.1.0.5310317.Set18.Shipping.pbe",
       "realms": [
@@ -340544,6 +340664,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-09-03T03:27:26+00:00",
       "size": 282395
+    },
+    "90062508644C4CCB": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-11-22T01:32:07+00:00",
+      "size": 2547023
     },
     "9014110638EF6229": {
       "version": "rls-18.2.0.5421688.Set18.Shipping.pbe",
@@ -341195,6 +341327,18 @@
       "timestamp": "2026-11-18T19:39:57+00:00",
       "size": 819103
     },
+    "A38536183EF36E70": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-11-22T01:32:06+00:00",
+      "size": 5991480
+    },
     "A3C66FB5FF03E9E6": {
       "version": "rls-18.1.0.5358213.Set18.Shipping.pbe",
       "realms": [
@@ -341542,6 +341686,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-09-30T16:18:19+00:00",
       "size": 356758
+    },
+    "AF802D1076E7EF89": {
+      "version": "rls-19.1.0.6013636.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-11-21T19:10:21+00:00",
+      "size": 5985592
     },
     "B05966B29E19D78D": {
       "version": "rls-18.7.0.5854925.Set18FullPC.Shipping.pbe",
@@ -342448,6 +342604,18 @@
       "timestamp": "2026-08-17T21:52:51+00:00",
       "size": 371239
     },
+    "D37DFFEC3ACC6FA6": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-11-22T01:32:09+00:00",
+      "size": 2547275
+    },
     "D3EAB580F545A465": {
       "version": "rls-18.2.0.5465154.Set18.Shipping.live",
       "realms": [
@@ -342902,6 +343070,18 @@
       "timestamp": "2026-10-22T16:40:40+00:00",
       "size": 412589
     },
+    "E59E19C5B03399E8": {
+      "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-11-22T01:32:14+00:00",
+      "size": 3980356
+    },
     "E64F35834038CB4A": {
       "version": "rls-18.6.0.5772677.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -342989,6 +343169,18 @@
       "artifact_type": "client",
       "timestamp": "2026-10-06T15:02:22+00:00",
       "size": 517690
+    },
+    "E7A2B9270EFB9EF1": {
+      "version": "rls-19.1.0.6013636.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-11-21T19:10:27+00:00",
+      "size": 2385939
     },
     "E7E8D72A9FCC10FF": {
       "version": "rls-18.1.0.5388569.Set18.Shipping.live",
