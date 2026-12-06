@@ -1250,6 +1250,18 @@
       "timestamp": "2022-04-29T21:40:45+00:00",
       "size": 8305494
     },
+    "34F627455531DDFD": {
+      "version": "7-12-16-34F627455531DDFD",
+      "realms": [
+        "live"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "bacon-data",
+      "timestamp": "2026-12-02T17:33:33+00:00",
+      "size": 8794364
+    },
     "3520506ED76D68F9": {
       "version": "4-04-32-3520506ED76D68F9",
       "realms": [
@@ -3818,6 +3830,18 @@
       "timestamp": "2021-03-31T16:48:27+00:00",
       "size": 4734870
     },
+    "B7D0D31B662D68E2": {
+      "version": "7-12-16-B7D0D31B662D68E2",
+      "realms": [
+        "live"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "bacon-data",
+      "timestamp": "2026-12-01T17:05:07+00:00",
+      "size": 8754594
+    },
     "B8728DDB3C0DDFDE": {
       "version": "7-06-18-B8728DDB3C0DDFDE",
       "realms": [
@@ -5041,6 +5065,18 @@
       "artifact_type": "bacon-data",
       "timestamp": "2021-05-18T16:45:45+00:00",
       "size": 5076680
+    },
+    "E8A3CC9D39B36FAD": {
+      "version": "7-12-16",
+      "realms": [
+        "live"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "bacon-client",
+      "timestamp": "2026-12-01T17:04:30+00:00",
+      "size": 53990
     },
     "E8CD0C132D332F61": {
       "version": "5-07-21",
@@ -7096,6 +7132,18 @@
       "timestamp": "2019-11-05T19:41:43+00:00",
       "size": 136507
     },
+    "197776D523223595": {
+      "version": "143.0.17.0_197776D523223595_82",
+      "realms": [
+        "KeystoneFoundationBetaMac"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-01T19:36:48+00:00",
+      "size": 137347
+    },
     "198B2960977C6ED9": {
       "version": "5.0.0.0_198B2960977C6ED9_XX",
       "realms": [
@@ -8824,6 +8872,18 @@
       "timestamp": "2026-08-13T18:05:41+00:00",
       "size": 76167
     },
+    "35220D2EFAFA063F": {
+      "version": "144.0.1.0_35220D2EFAFA063F_83",
+      "realms": [
+        "KeystoneFoundationBetaMac"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-04T21:07:12+00:00",
+      "size": 135445
+    },
     "35388B2670884813": {
       "version": "88.0.0.0_35388B2670884813_53",
       "realms": [
@@ -8991,6 +9051,18 @@
       "artifact_type": "riot-client",
       "timestamp": "2022-11-01T01:45:21+00:00",
       "size": 181265
+    },
+    "3843F7E6D885279B": {
+      "version": "143.0.17.0_3843F7E6D885279B_65",
+      "realms": [
+        "KeystoneFoundationLiveMac"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-01T20:10:52+00:00",
+      "size": 137432
     },
     "38B39F2D440EA97D": {
       "version": "84.0.0.1317_38B39F2D440EA97D_68",
@@ -12448,6 +12520,18 @@
       "timestamp": "2026-11-03T23:38:37+00:00",
       "size": 137980
     },
+    "79E33C1101399617": {
+      "version": "143.0.18.5374_79E33C1101399617_82",
+      "realms": [
+        "KeystoneFoundationBetaWin"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-02T22:26:16+00:00",
+      "size": 95249
+    },
     "79E36A33F6CA7EB8": {
       "version": "56.0.0.0_79E36A33F6CA7EB8_42",
       "realms": [
@@ -12868,6 +12952,18 @@
       "timestamp": "2025-04-23T20:18:02+00:00",
       "size": 384961
     },
+    "80A77021B8708868": {
+      "version": "143.0.17.5352_80A77021B8708868_65",
+      "realms": [
+        "KeystoneFoundationLiveWin"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-01T20:13:21+00:00",
+      "size": 95221
+    },
     "80D51288C8D5ED7D": {
       "version": "129.0.0.0_80D51288C8D5ED7D_74",
       "realms": [
@@ -13108,6 +13204,18 @@
       "timestamp": "2025-09-15T20:19:38+00:00",
       "size": 391024
     },
+    "85E5308FFFD6BC93": {
+      "version": "143.0.0.2320629_85E5308FFFD6BC93_65",
+      "realms": [
+        "KeystoneFoundationLiveWin"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-01T00:58:28+00:00",
+      "size": 95695
+    },
     "85F2B91C65314677": {
       "version": "40.15.0.4032329_85F2B91C65314677_30",
       "realms": [
@@ -13311,6 +13419,18 @@
       "artifact_type": "riot-client",
       "timestamp": "2022-10-07T00:35:26+00:00",
       "size": 220166
+    },
+    "897031EF661EC353": {
+      "version": "143.0.17.5352_897031EF661EC353_81",
+      "realms": [
+        "KeystoneFoundationBetaWin"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-01T19:36:27+00:00",
+      "size": 95283
     },
     "8980BC716ABD93AD": {
       "version": "27.0.5.3655189_8980BC716ABD93AD_19",
@@ -13708,6 +13828,18 @@
       "timestamp": "2020-10-22T17:07:50+00:00",
       "size": 112243
     },
+    "907344511F383619": {
+      "version": "143.0.0.2320629_907344511F383619_81",
+      "realms": [
+        "KeystoneFoundationBetaWin"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-11-30T23:30:31+00:00",
+      "size": 95643
+    },
     "90EC6D7AEA4E807B": {
       "version": "125.0.0.0_90EC6D7AEA4E807B_XX",
       "realms": [
@@ -13983,6 +14115,18 @@
       "artifact_type": "riot-client",
       "timestamp": "2023-10-30T19:50:18+00:00",
       "size": 190116
+    },
+    "95D3C2E0E0F65CCB": {
+      "version": "143.0.18.0_95D3C2E0E0F65CCB_83",
+      "realms": [
+        "KeystoneFoundationBetaMac"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-02T22:25:11+00:00",
+      "size": 137385
     },
     "95F09C16DB6682FC": {
       "version": "20.24.5.3401657_95F09C16DB6682FC_15",
@@ -14415,6 +14559,18 @@
       "artifact_type": "riot-client",
       "timestamp": "2021-05-13T02:57:39+00:00",
       "size": 119506
+    },
+    "9E93C7C84FB6979E": {
+      "version": "143.0.0.0_9E93C7C84FB6979E_65",
+      "realms": [
+        "KeystoneFoundationLiveMac"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-01T00:57:33+00:00",
+      "size": 138225
     },
     "9E948A83D7DDCAEE": {
       "version": "141.0.7.5129_9E948A83D7DDCAEE_65",
@@ -15411,6 +15567,18 @@
       "artifact_type": "riot-client",
       "timestamp": "2022-08-22T21:05:51+00:00",
       "size": 220052
+    },
+    "AE63365A06AFA2D0": {
+      "version": "143.0.0.0_AE63365A06AFA2D0_82",
+      "realms": [
+        "KeystoneFoundationBetaMac"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-11-30T23:30:58+00:00",
+      "size": 138193
     },
     "AEA4AD319EB2C2F9": {
       "version": "41.0.0.4080491_AEA4AD319EB2C2F9_31",
@@ -17428,6 +17596,18 @@
       "timestamp": "2022-04-04T17:49:06+00:00",
       "size": 222379
     },
+    "CC1B24C8D949146E": {
+      "version": "143.0.18.5374_CC1B24C8D949146E_65",
+      "realms": [
+        "KeystoneFoundationLiveWin"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-02T23:25:49+00:00",
+      "size": 95224
+    },
     "CC4E31A679C169E2": {
       "version": "41.0.0.0_CC4E31A679C169E2_31",
       "realms": [
@@ -18172,6 +18352,18 @@
       "timestamp": "2024-02-05T21:10:32+00:00",
       "size": 437097
     },
+    "D8DB4D5C4ED88A7D": {
+      "version": "143.0.17.5346_D8DB4D5C4ED88A7D_81",
+      "realms": [
+        "KeystoneFoundationBetaWin"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-01T02:35:07+00:00",
+      "size": 95350
+    },
     "D99688CB4C3FCC41": {
       "version": "8.0.0.3148334_D99688CB4C3FCC41_3",
       "realms": [
@@ -18603,6 +18795,18 @@
       "artifact_type": "riot-client",
       "timestamp": "2021-01-19T17:09:45+00:00",
       "size": 112843
+    },
+    "E0290A856221B469": {
+      "version": "143.0.17.0_E0290A856221B469_82",
+      "realms": [
+        "KeystoneFoundationBetaMac"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-01T02:36:58+00:00",
+      "size": 137511
     },
     "E0C3F86698019BC5": {
       "version": "70.0.0.0_E0C3F86698019BC5_57",
@@ -19107,6 +19311,18 @@
       "artifact_type": "riot-client",
       "timestamp": "2026-06-22T17:17:01+00:00",
       "size": 96595
+    },
+    "E906161589BB99A5": {
+      "version": "143.0.18.0_E906161589BB99A5_65",
+      "realms": [
+        "KeystoneFoundationLiveMac"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-02T23:26:31+00:00",
+      "size": 137330
     },
     "E914C01E86E9CE33": {
       "version": "109.0.0.3120_E914C01E86E9CE33_71",
@@ -19767,6 +19983,18 @@
       "artifact_type": "riot-client",
       "timestamp": "2025-09-15T20:21:40+00:00",
       "size": 371624
+    },
+    "F55F5CCA5BF0A267": {
+      "version": "144.0.1.5380_F55F5CCA5BF0A267_82",
+      "realms": [
+        "KeystoneFoundationBetaWin"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "riot-client",
+      "timestamp": "2026-12-04T21:07:10+00:00",
+      "size": 90922
     },
     "F58018518F2701B6": {
       "version": "50.0.0.0_F58018518F2701B6_39",
@@ -37293,6 +37521,18 @@
       "timestamp": "2025-12-05T01:51:24+00:00",
       "size": 29134243
     },
+    "0DA37F88D3B2C10F": {
+      "version": "16.23.8431362",
+      "realms": [
+        "KR"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T22:02:39+00:00",
+      "size": 2075698
+    },
     "0DA3F78AE7031060": {
       "version": "13.15.5216795",
       "realms": [
@@ -37779,6 +38019,18 @@
       "artifact_type": "league-client",
       "timestamp": "2022-11-01T11:54:11+00:00",
       "size": 3451338
+    },
+    "0E161D2BAC44B238": {
+      "version": "16.24.8435017",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-12-01T19:49:24+00:00",
+      "size": 2119344
     },
     "0E169CF490497290": {
       "version": "11.4.3594239",
@@ -56419,6 +56671,18 @@
       "timestamp": "2026-07-14T19:17:05+00:00",
       "size": 16883418
     },
+    "1CC82B60565914AD": {
+      "version": "16.24.8427975",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T19:39:38+00:00",
+      "size": 2117611
+    },
     "1CCA8F12BE3657F5": {
       "version": "16.13.7893741",
       "realms": [
@@ -57671,6 +57935,18 @@
       "artifact_type": "league-client",
       "timestamp": "2025-04-16T21:02:17+00:00",
       "size": 5079043
+    },
+    "1DC2F08D9FFF9ED9": {
+      "version": "16.24.8441371",
+      "realms": [
+        "LOLTMNT99"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-12-03T20:42:49+00:00",
+      "size": 2057005
     },
     "1DC3CA06F7A6A0D9": {
       "version": "10.10.3191313",
@@ -68831,6 +69107,18 @@
       "timestamp": "2025-06-11T01:37:24+00:00",
       "size": 5790070
     },
+    "270002200CA9A59D": {
+      "version": "16.24.8447084",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-12-04T19:55:11+00:00",
+      "size": 2117703
+    },
     "27080BC5E3B0C9E4": {
       "version": "13.23.5426311",
       "realms": [
@@ -78099,6 +78387,18 @@
       "artifact_type": "lol-game-client",
       "timestamp": "2022-08-31T21:25:34+00:00",
       "size": 16229856
+    },
+    "2E8168864F804E76": {
+      "version": "16.24.8440205",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-12-02T18:45:08+00:00",
+      "size": 2056404
     },
     "2E876AA0E6FFDF7D": {
       "version": "13.19.5329749",
@@ -96476,6 +96776,18 @@
       "artifact_type": "league-client",
       "timestamp": "2026-08-16T21:51:59+00:00",
       "size": 1984493
+    },
+    "3D206E9868187407": {
+      "version": "16.24.8447084",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-12-04T00:19:55+00:00",
+      "size": 17372442
     },
     "3D24383D5AFD9158": {
       "version": "14.20.6233834",
@@ -118959,6 +119271,19 @@
       "timestamp": "2026-06-11T08:04:53+00:00",
       "size": 16387784
     },
+    "4EDDF1885ACE3BD3": {
+      "version": "16.24.8447084",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac",
+        "Windows"
+      ],
+      "artifact_type": "lol-standalone-client-content",
+      "timestamp": "2026-12-04T00:20:08+00:00",
+      "size": 17444510
+    },
     "4EDFB4A01C7D7DDD": {
       "version": "10.10.3201365",
       "realms": [
@@ -120449,6 +120774,18 @@
       "timestamp": "2023-11-22T20:26:49+00:00",
       "size": 4377651
     },
+    "500B2D5ADFCCBC36": {
+      "version": "16.23.8431362",
+      "realms": [
+        "TW2"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T22:03:00+00:00",
+      "size": 2137276
+    },
     "500C31A8A89F6E34": {
       "version": "13.21.5377998",
       "realms": [
@@ -120966,6 +121303,18 @@
       "artifact_type": "league-client",
       "timestamp": "2026-01-07T01:45:49+00:00",
       "size": 6381897
+    },
+    "5075030C619F3B13": {
+      "version": "16.24.8427975",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-11-29T06:02:19+00:00",
+      "size": 17387263
     },
     "50767D93B24DD3EC": {
       "version": "12.6.4302793",
@@ -123294,6 +123643,18 @@
       "artifact_type": "league-client",
       "timestamp": "2024-04-22T12:18:35+00:00",
       "size": 4260835
+    },
+    "5245B330152797CF": {
+      "version": "16.24.8435017",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-12-01T12:48:22+00:00",
+      "size": 17372511
     },
     "52462036EACAFC68": {
       "version": "16.6.7538272",
@@ -139510,6 +139871,18 @@
       "timestamp": "2025-01-09T12:47:19+00:00",
       "size": 25467154
     },
+    "5F8327107DD7AF0A": {
+      "version": "16.24.8441371",
+      "realms": [
+        "LOLTMNT99"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-12-02T22:56:46+00:00",
+      "size": 17541039
+    },
     "5F838E22771A9D8E": {
       "version": "12.22.4805851",
       "realms": [
@@ -141044,6 +141417,18 @@
       "artifact_type": "league-client",
       "timestamp": "2022-01-21T12:50:12+00:00",
       "size": 3155620
+    },
+    "60CD6628520BCE14": {
+      "version": "16.24.8441371",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-12-03T19:45:35+00:00",
+      "size": 2057007
     },
     "60CF8221178DFB37": {
       "version": "14.4.5603930",
@@ -146486,6 +146871,18 @@
       "artifact_type": "league-client",
       "timestamp": "2023-08-26T00:15:28+00:00",
       "size": 4206330
+    },
+    "65073F80C2CFBEA9": {
+      "version": "16.23.8431362",
+      "realms": [
+        "VN2"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T22:02:39+00:00",
+      "size": 2075695
     },
     "650CEF931B177E6B": {
       "version": "11.4.3576546",
@@ -183103,6 +183500,18 @@
       "timestamp": "2021-10-25T11:46:11+00:00",
       "size": 13856068
     },
+    "824AE32A2A40D4A1": {
+      "version": "16.23.8431362",
+      "realms": [
+        "SG2"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T22:02:39+00:00",
+      "size": 2075711
+    },
     "824C3AEFD5714D8F": {
       "version": "15.5.6585826",
       "realms": [
@@ -184270,6 +184679,19 @@
       "artifact_type": "league-client",
       "timestamp": "2020-02-01T01:18:24+00:00",
       "size": 2174935
+    },
+    "832B55AC8362EA07": {
+      "version": "16.24.8435017",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac",
+        "Windows"
+      ],
+      "artifact_type": "lol-standalone-client-content",
+      "timestamp": "2026-12-01T12:48:31+00:00",
+      "size": 17431274
     },
     "83315CC36ABEFA30": {
       "version": "15.9.6745103",
@@ -195249,6 +195671,18 @@
       "timestamp": "2026-01-30T19:57:48+00:00",
       "size": 5388386
     },
+    "8C248591AD332552": {
+      "version": "16.23.8431362",
+      "realms": [
+        "VN2"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T22:03:00+00:00",
+      "size": 2137256
+    },
     "8C2744C43CABB977": {
       "version": "12.12.4483602",
       "realms": [
@@ -202449,6 +202883,18 @@
       "timestamp": "2022-01-05T01:21:55+00:00",
       "size": 3029173
     },
+    "91CDF2118DF201C0": {
+      "version": "16.24.8427975",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T19:39:38+00:00",
+      "size": 2056818
+    },
     "91D00751B79B620B": {
       "version": "15.17.7038394",
       "realms": [
@@ -204665,6 +205111,18 @@
       "timestamp": "2023-09-08T02:24:22+00:00",
       "size": 4251100
     },
+    "936903F6DA0680E9": {
+      "version": "16.24.8441371",
+      "realms": [
+        "LOLTMNT99"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-12-02T22:56:47+00:00",
+      "size": 17389503
+    },
     "93790C1662D565C1": {
       "version": "12.7.4325642",
       "realms": [
@@ -204730,6 +205188,18 @@
       "artifact_type": "lol-game-client",
       "timestamp": "2026-01-09T12:37:50+00:00",
       "size": 29207444
+    },
+    "9381EA04D45510BB": {
+      "version": "16.24.8447084",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-12-04T00:19:55+00:00",
+      "size": 17540290
     },
     "9382B075E180A286": {
       "version": "16.1.7338063",
@@ -207968,6 +208438,18 @@
       "timestamp": "2026-02-18T12:51:51+00:00",
       "size": 15750045
     },
+    "961F99AA85B96983": {
+      "version": "16.24.8440205",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-12-02T12:53:07+00:00",
+      "size": 17538689
+    },
     "96251BA04C2A4576": {
       "version": "11.1.3503054",
       "realms": [
@@ -210911,6 +211393,18 @@
       "timestamp": "2026-03-20T17:27:55+00:00",
       "size": 4889926
     },
+    "98B2176996ADC025": {
+      "version": "16.24.8435017",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-12-01T12:48:22+00:00",
+      "size": 17537480
+    },
     "98B3D3C1B02649FF": {
       "version": "10.11.3209244",
       "realms": [
@@ -212838,6 +213332,28 @@
       "timestamp": "2024-01-11T22:01:10+00:00",
       "size": 31429
     },
+    "9A240A1D236F451B": {
+      "version": "16.23.8431362",
+      "realms": [
+        "BR1",
+        "EUN1",
+        "EUW1",
+        "JP1",
+        "LA1",
+        "LA2",
+        "ME1",
+        "NA1",
+        "OC1",
+        "RU",
+        "TR1"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T23:09:53+00:00",
+      "size": 2137272
+    },
     "9A26EC59296E4341": {
       "version": "13.13.5176152",
       "realms": [
@@ -213244,6 +213760,19 @@
       "artifact_type": "lol-game-client",
       "timestamp": "2021-09-09T11:49:30+00:00",
       "size": 13613563
+    },
+    "9A659F759E690DB9": {
+      "version": "16.24.8427975",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac",
+        "Windows"
+      ],
+      "artifact_type": "lol-standalone-client-content",
+      "timestamp": "2026-11-29T06:02:27+00:00",
+      "size": 17441839
     },
     "9A66C971D6FC2478": {
       "version": "14.17.6101777",
@@ -216005,6 +216534,18 @@
       "artifact_type": "league-client",
       "timestamp": "2019-03-08T00:52:25+00:00",
       "size": 1788273
+    },
+    "9C8BDC7ED58AF665": {
+      "version": "16.24.8441371",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-12-02T22:56:48+00:00",
+      "size": 17389499
     },
     "9C94423C2788EA1F": {
       "version": "11.7.3658984",
@@ -244013,6 +244554,18 @@
       "timestamp": "2026-06-23T22:39:05+00:00",
       "size": 16444515
     },
+    "B3C5E2C6118D3BAD": {
+      "version": "16.24.8435017",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-12-01T19:49:24+00:00",
+      "size": 2059440
+    },
     "B3C606BC9EBA9AF5": {
       "version": "13.9.5049109",
       "realms": [
@@ -246588,6 +247141,18 @@
       "artifact_type": "lol-game-client",
       "timestamp": "2021-05-19T20:57:15+00:00",
       "size": 12603030
+    },
+    "B5DB7FEB967ED7AC": {
+      "version": "16.24.8440205",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-12-02T12:53:06+00:00",
+      "size": 17391151
     },
     "B5DD18EBB4BA7FE0": {
       "version": "10.21.3385497",
@@ -249413,6 +249978,18 @@
       "artifact_type": "league-client",
       "timestamp": "2021-04-06T11:55:30+00:00",
       "size": 2557806
+    },
+    "B84B8ABA6C96D7F8": {
+      "version": "16.23.8431362",
+      "realms": [
+        "TW2"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T22:02:39+00:00",
+      "size": 2075700
     },
     "B84E6A3418DF170B": {
       "version": "13.23.5420230",
@@ -266069,6 +266646,28 @@
       "timestamp": "2023-06-16T22:09:03+00:00",
       "size": 3989776
     },
+    "C6D6240C704B9A8F": {
+      "version": "16.23.8431362",
+      "realms": [
+        "BR1",
+        "EUN1",
+        "EUW1",
+        "JP1",
+        "LA1",
+        "LA2",
+        "ME1",
+        "NA1",
+        "OC1",
+        "RU",
+        "TR1"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T23:09:53+00:00",
+      "size": 2075698
+    },
     "C6D78C92B33F22D8": {
       "version": "15.21.7200925",
       "realms": [
@@ -266989,6 +267588,18 @@
       "artifact_type": "lol-standalone-client-content",
       "timestamp": "2021-10-21T11:45:38+00:00",
       "size": 13772219
+    },
+    "C784788D99B06431": {
+      "version": "16.24.8441371",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-12-03T19:45:35+00:00",
+      "size": 2117680
     },
     "C78BD280145D36B5": {
       "version": "14.17.6152328",
@@ -272276,6 +272887,18 @@
       "artifact_type": "lol-game-client",
       "timestamp": "2025-08-27T12:00:15+00:00",
       "size": 27822571
+    },
+    "CBDE16E4E7DED607": {
+      "version": "16.24.8427975",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-11-29T06:02:20+00:00",
+      "size": 17541790
     },
     "CBDE5A731EB9C50D": {
       "version": "16.21.8268295",
@@ -278198,6 +278821,18 @@
       "artifact_type": "lol-standalone-client-content",
       "timestamp": "2026-04-04T00:56:25+00:00",
       "size": 16060544
+    },
+    "D0BE4C8758A753B2": {
+      "version": "16.24.8440205",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-12-02T18:45:07+00:00",
+      "size": 2116844
     },
     "D0C5B7BA343624EB": {
       "version": "12.16.4609840",
@@ -292092,6 +292727,18 @@
       "timestamp": "2026-06-17T22:03:42+00:00",
       "size": 16482413
     },
+    "DBF959751BA3D059": {
+      "version": "16.23.8431362",
+      "realms": [
+        "SG2"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T22:03:00+00:00",
+      "size": 2137262
+    },
     "DBF9EAFDDEC93D9A": {
       "version": "16.10.7772413",
       "realms": [
@@ -298414,6 +299061,18 @@
       "timestamp": "2021-11-10T12:49:15+00:00",
       "size": 2947974
     },
+    "E1A07810A1AA0BC8": {
+      "version": "16.24.8447084",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-12-04T19:55:11+00:00",
+      "size": 2056922
+    },
     "E1A136B103FB60C3": {
       "version": "13.6.4997758",
       "realms": [
@@ -301018,6 +301677,19 @@
       "artifact_type": "league-client",
       "timestamp": "2023-10-06T00:50:44+00:00",
       "size": 4300163
+    },
+    "E38399C3F2DAEDE6": {
+      "version": "16.24.8440205",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac",
+        "Windows"
+      ],
+      "artifact_type": "lol-standalone-client-content",
+      "timestamp": "2026-12-02T12:53:15+00:00",
+      "size": 17444707
     },
     "E385262FA2316CED": {
       "version": "14.18.6174902",
@@ -311642,6 +312314,20 @@
       "timestamp": "2023-08-29T17:56:04+00:00",
       "size": 4158516
     },
+    "EBD2B587A97BB0D0": {
+      "version": "16.24.8441371",
+      "realms": [
+        "LOLTMNT99",
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac",
+        "Windows"
+      ],
+      "artifact_type": "lol-standalone-client-content",
+      "timestamp": "2026-12-02T22:56:59+00:00",
+      "size": 17442573
+    },
     "EBD33ECF23060C71": {
       "version": "11.15.3873456",
       "realms": [
@@ -317753,6 +318439,18 @@
       "timestamp": "2021-01-08T12:55:00+00:00",
       "size": 2513857
     },
+    "F09900CBB7AA0FD4": {
+      "version": "16.23.8431362",
+      "realms": [
+        "KR"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "league-client",
+      "timestamp": "2026-11-30T22:02:59+00:00",
+      "size": 2137251
+    },
     "F099EF97A44DED53": {
       "version": "11.21.4017997",
       "realms": [
@@ -321305,6 +322003,18 @@
       "artifact_type": "league-client",
       "timestamp": "2025-01-23T04:21:22+00:00",
       "size": 4853857
+    },
+    "F354EB5DE9B1A72D": {
+      "version": "16.24.8441371",
+      "realms": [
+        "PBE1"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "lol-game-client",
+      "timestamp": "2026-12-02T22:56:47+00:00",
+      "size": 17541058
     },
     "F3644E5F3D012132": {
       "version": "16.9.7690805",
@@ -337271,6 +337981,55 @@
       "timestamp": "2026-10-26T18:44:33+00:00",
       "size": 405961
     },
+    "0870F0BF295C531A": {
+      "version": "rls-19.1.0.6072346.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-03T03:48:22+00:00",
+      "size": 4106715
+    },
+    "087DC002646F4428": {
+      "version": "rls-19.1.0.6056524.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-ME1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-01T19:10:33+00:00",
+      "size": 2512161
+    },
     "08E9CEF96961173C": {
       "version": "rls-18.1.0.5212127.Set18.Shipping.pbe",
       "realms": [
@@ -337306,6 +338065,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-08-11T22:56:31+00:00",
       "size": 351092
+    },
+    "0961E98677AAD265": {
+      "version": "rls-19.1.0.6054372.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-01T04:03:47+00:00",
+      "size": 2709282
     },
     "0A29A2E4F9912B97": {
       "version": "rls-18.5.0.5734112.Set18FullPC.Shipping.live",
@@ -337622,6 +338393,18 @@
       "artifact_type": "client",
       "timestamp": "2026-09-16T17:35:28+00:00",
       "size": 471988
+    },
+    "11F7DAEC5BC39896": {
+      "version": "rls-19.2.0.6059170.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-01T18:37:43+00:00",
+      "size": 4065973
     },
     "1248C6708167693B": {
       "version": "rls-19.1.0.6037882.Set19.Shipping.pbe",
@@ -338069,6 +338852,18 @@
       "timestamp": "2026-11-13T05:08:25+00:00",
       "size": 523713
     },
+    "1F7D2775A1B93047": {
+      "version": "rls-19.2.0.6071776.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-03T00:27:32+00:00",
+      "size": 7346342
+    },
     "1FD09CB253B77DAE": {
       "version": "rls-18.5.0.5651585.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -338205,6 +339000,18 @@
       "timestamp": "2026-10-27T16:04:09+00:00",
       "size": 433392
     },
+    "23F7B82CA44898BE": {
+      "version": "rls-19.2.0.6064077.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-02T03:34:46+00:00",
+      "size": 4542556
+    },
     "23F8316BDE25C160": {
       "version": "rls-18.1.0.5246719.Set18.Shipping.pbe",
       "realms": [
@@ -338254,6 +339061,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-10-08T02:37:27+00:00",
       "size": 356758
+    },
+    "2458E623A3FCA426": {
+      "version": "rls-19.2.0.6078549.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-03T19:41:02+00:00",
+      "size": 4598162
     },
     "25EFA9B17447557D": {
       "version": "rls-18.2.0.5465154.Set18.Shipping.live",
@@ -338366,6 +339185,32 @@
       "artifact_type": "client",
       "timestamp": "2026-11-22T01:47:33+00:00",
       "size": 5982819
+    },
+    "28B52E0DF7156693": {
+      "version": "rls-19.1.0.6064718.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-02T08:13:21+00:00",
+      "size": 2514612
     },
     "28E0A4684F6F3754": {
       "version": "rls-18.1.0.5392842.Set18.Shipping.live",
@@ -338685,6 +339530,30 @@
       "timestamp": "2026-08-28T05:24:43+00:00",
       "size": 274110
     },
+    "32F387BDFCF0F8C4": {
+      "version": "rls-19.2.0.6078549.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-03T19:41:04+00:00",
+      "size": 4063445
+    },
+    "3389E2D28B24CAE9": {
+      "version": "rls-19.2.0.6071776.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-03T00:27:24+00:00",
+      "size": 4548555
+    },
     "339ECD6561FD00ED": {
       "version": "rls-19.1.0.6045507.Set19.Shipping.pbe",
       "realms": [
@@ -338732,6 +339601,32 @@
       "artifact_type": "client",
       "timestamp": "2026-09-30T16:18:17+00:00",
       "size": 418303
+    },
+    "350747B9E55E65D1": {
+      "version": "rls-19.1.0.6064718.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-02T08:13:19+00:00",
+      "size": 6047792
     },
     "353AFB508CA972E3": {
       "version": "rls-18.1.0.5286184.Set18.Shipping.pbe",
@@ -338918,6 +339813,32 @@
       "artifact_type": "client",
       "timestamp": "2026-09-17T23:09:42+00:00",
       "size": 368057
+    },
+    "3A6637A2BDB84F39": {
+      "version": "rls-19.1.0.6086653.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-04T17:51:09+00:00",
+      "size": 2517967
     },
     "3A7E949B620A22A3": {
       "version": "rls-18.4.0.5644799.Set18FullPC.Shipping.pbe",
@@ -339784,6 +340705,18 @@
       "timestamp": "2026-09-22T17:05:56+00:00",
       "size": 377201
     },
+    "4F594032EE07447C": {
+      "version": "rls-19.2.0.6068043.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-02T17:52:52+00:00",
+      "size": 4139420
+    },
     "4F5A0473126EF75C": {
       "version": "rls-19.1.0.6027058.Set19.Shipping.pbe",
       "realms": [
@@ -339845,6 +340778,32 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-10-29T17:26:01+00:00",
       "size": 419636
+    },
+    "51AA6D034BF64F69": {
+      "version": "rls-19.1.0.6064718.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-02T08:13:22+00:00",
+      "size": 4106661
     },
     "51F09231E765984C": {
       "version": "rls-18.3.0.5555196.Set18.Shipping.live",
@@ -339910,6 +340869,32 @@
       "timestamp": "2026-11-05T21:14:26+00:00",
       "size": 441755
     },
+    "524FF5849ECBDB97": {
+      "version": "rls-19.1.0.6072346.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-03T03:48:28+00:00",
+      "size": 2517165
+    },
     "52B918314CC3AD67": {
       "version": "rls-18.6.0.5761945.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -339933,6 +340918,18 @@
       "artifact_type": "client",
       "timestamp": "2026-11-06T16:37:55+00:00",
       "size": 502852
+    },
+    "531D4B0E09D27E8A": {
+      "version": "rls-19.1.0.6056524.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-01T07:34:06+00:00",
+      "size": 6121423
     },
     "536B579CE147201E": {
       "version": "rls-18.1.0.5265981.Set18.Shipping.pbe",
@@ -340144,6 +341141,18 @@
       "timestamp": "2026-09-14T18:17:41+00:00",
       "size": 222324
     },
+    "599528AE7B3295C5": {
+      "version": "rls-19.2.0.6071776.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-03T00:27:21+00:00",
+      "size": 4138183
+    },
     "5B529521096E8A7E": {
       "version": "rls-18.1.0.5388569.Set18.Shipping.live",
       "realms": [
@@ -340181,6 +341190,18 @@
       "artifact_type": "client",
       "timestamp": "2026-11-04T17:14:58+00:00",
       "size": 488046
+    },
+    "5BE267F417CB6018": {
+      "version": "rls-19.1.0.6054372.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-01T04:03:44+00:00",
+      "size": 6126252
     },
     "5C63C17E5D1564D5": {
       "version": "rls-18.1.0.5261896.Set18.Shipping.pbe",
@@ -340253,6 +341274,18 @@
       "artifact_type": "client",
       "timestamp": "2026-10-29T17:25:59+00:00",
       "size": 587726
+    },
+    "5E33CB433CAE65F4": {
+      "version": "rls-19.2.0.6068043.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-02T17:52:50+00:00",
+      "size": 4063012
     },
     "5E525E041D412B16": {
       "version": "rls-18.3.0.5555196.Set18.Shipping.live",
@@ -340492,6 +341525,18 @@
       "timestamp": "2026-11-19T00:14:58+00:00",
       "size": 679032
     },
+    "6461244A846CABD9": {
+      "version": "rls-19.1.0.6054372.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-01T04:03:45+00:00",
+      "size": 2541047
+    },
     "659FE07D6E1745A5": {
       "version": "rls-18.1.0.5283721.Set18.Shipping.pbe",
       "realms": [
@@ -340666,6 +341711,41 @@
       "timestamp": "2026-10-22T16:40:40+00:00",
       "size": 447597
     },
+    "6DF3424369D90434": {
+      "version": "rls-19.1.0.6056524.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-ME1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-01T19:10:31+00:00",
+      "size": 2433899
+    },
+    "6EAB6A050DBC524C": {
+      "version": "rls-19.2.0.6068043.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-02T17:52:51+00:00",
+      "size": 7340902
+    },
     "6F3306D3D4E29C79": {
       "version": "rls-18.4.0.5577150.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -340713,6 +341793,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-11-05T16:46:04+00:00",
       "size": 441546
+    },
+    "71BBDEC1379B53A6": {
+      "version": "rls-19.2.0.6064077.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-02T03:34:50+00:00",
+      "size": 7329465
     },
     "71BCFB999B56F768": {
       "version": "rls-18.1.0.5246719.Set18.Shipping.pbe",
@@ -341006,6 +342098,32 @@
       "timestamp": "2026-11-19T19:54:02+00:00",
       "size": 604015
     },
+    "7AF07F16833700B7": {
+      "version": "rls-19.1.0.6086653.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-04T17:51:10+00:00",
+      "size": 4107852
+    },
     "7B13C4C5C3E768DB": {
       "version": "rls-18.6.0.5845453.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -341017,6 +342135,30 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-11-02T21:36:20+00:00",
       "size": 438916
+    },
+    "7B660DF78C14A192": {
+      "version": "rls-19.2.0.6071776.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-03T00:27:30+00:00",
+      "size": 4068679
+    },
+    "7BBA2F09D25161B2": {
+      "version": "rls-19.2.0.6089164.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-04T19:17:46+00:00",
+      "size": 2998436
     },
     "7C1703BD6C898FFA": {
       "version": "rls-19.1.0.6005555.Set19.Shipping.pbe",
@@ -341166,6 +342308,29 @@
       "timestamp": "2026-11-25T20:23:58+00:00",
       "size": 6142191
     },
+    "84657873A325BE24": {
+      "version": "rls-19.1.0.6056524.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-ME1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-01T19:10:35+00:00",
+      "size": 4107691
+    },
     "84C0D3585CEF2B3F": {
       "version": "rls-18.5.0.5734112.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -341314,6 +342479,18 @@
       "timestamp": "2026-09-16T17:35:30+00:00",
       "size": 343865
     },
+    "894ED1678EBDD3A1": {
+      "version": "rls-19.1.0.6056524.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-01T07:34:03+00:00",
+      "size": 4107747
+    },
     "89694D6566D21C85": {
       "version": "rls-19.1.0.6027058.Set19.Shipping.pbe",
       "realms": [
@@ -341387,6 +342564,32 @@
       "artifact_type": "client",
       "timestamp": "2026-11-18T19:39:57+00:00",
       "size": 763361
+    },
+    "8A6FDD6373DF104C": {
+      "version": "rls-19.1.0.6086653.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-04T17:51:09+00:00",
+      "size": 6045321
     },
     "8AB44EAD1B376050": {
       "version": "rls-18.2.0.5387545.Set18.Shipping.pbe",
@@ -341583,6 +342786,32 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-09-03T03:27:26+00:00",
       "size": 282395
+    },
+    "8FEEAB0C4AD2AAA0": {
+      "version": "rls-19.1.0.6064718.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-02T08:13:18+00:00",
+      "size": 2433455
     },
     "90062508644C4CCB": {
       "version": "rls-19.1.0.6014015.Set19.Shipping.pbe",
@@ -341944,6 +343173,32 @@
       "timestamp": "2026-10-28T16:28:59+00:00",
       "size": 418234
     },
+    "99BAF8258C965027": {
+      "version": "rls-19.1.0.6072346.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-03T03:48:20+00:00",
+      "size": 6044350
+    },
     "99F89971EF152EC7": {
       "version": "rls-18.1.0.5338438.Set18.Shipping.pbe",
       "realms": [
@@ -342195,6 +343450,18 @@
       "artifact_type": "client",
       "timestamp": "2026-09-18T17:23:02+00:00",
       "size": 472733
+    },
+    "9EADC2A14F06846A": {
+      "version": "rls-19.2.0.6068043.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-02T17:52:49+00:00",
+      "size": 4552356
     },
     "A13E412D256A4D6C": {
       "version": "rls-18.7.0.5945064.Set18FullPC.Shipping.pbe",
@@ -342656,6 +343923,18 @@
       "timestamp": "2026-11-21T19:10:21+00:00",
       "size": 5985592
     },
+    "AFD325665B48BFDF": {
+      "version": "rls-19.1.0.6056524.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-01T07:34:05+00:00",
+      "size": 2711344
+    },
     "B05966B29E19D78D": {
       "version": "rls-18.7.0.5854925.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -342782,6 +344061,18 @@
       "artifact_type": "client",
       "timestamp": "2026-09-30T16:18:21+00:00",
       "size": 518592
+    },
+    "B3A88233405EEA7D": {
+      "version": "rls-19.2.0.6059170.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-01T18:37:40+00:00",
+      "size": 7319995
     },
     "B423AA4134A90E17": {
       "version": "rls-18.4.0.5637330.Set18FullPC.Shipping.live",
@@ -343117,6 +344408,18 @@
       "timestamp": "2026-10-08T18:08:38+00:00",
       "size": 422013
     },
+    "BF0000D6F4D034AC": {
+      "version": "rls-19.2.0.6078549.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-03T19:41:01+00:00",
+      "size": 4191792
+    },
     "BF63CD5E63D4D683": {
       "version": "rls-18.4.0.5644799.Set18FullPC.Shipping.live",
       "realms": [
@@ -343264,6 +344567,18 @@
       "artifact_type": "client",
       "timestamp": "2026-11-16T21:44:43+00:00",
       "size": 614784
+    },
+    "C5489CFE409D38EE": {
+      "version": "rls-19.1.0.6056524.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-01T07:34:02+00:00",
+      "size": 2541413
     },
     "C629B0FA06FB0296": {
       "version": "rls-18.4.0.5577150.Set18FullPC.Shipping.pbe",
@@ -343545,6 +344860,18 @@
       "timestamp": "2026-08-21T22:35:45+00:00",
       "size": 242870
     },
+    "D2E543548F237DB9": {
+      "version": "rls-19.2.0.6089164.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-04T19:17:42+00:00",
+      "size": 3400553
+    },
     "D31E4FE4E758055A": {
       "version": "rls-18.6.0.5890381.Set18FullPC.Shipping.live",
       "realms": [
@@ -343683,6 +345010,32 @@
       "timestamp": "2026-09-11T16:30:42+00:00",
       "size": 281360
     },
+    "D54B3498377A2217": {
+      "version": "rls-19.1.0.6072346.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-03T03:48:18+00:00",
+      "size": 2435908
+    },
     "D5878D6768CD6759": {
       "version": "rls-18.4.0.5537496.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -343795,6 +345148,18 @@
       "timestamp": "2026-08-07T01:07:39+00:00",
       "size": 307735
     },
+    "D934B862C9CD3EF1": {
+      "version": "rls-19.2.0.6059170.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-01T18:37:38+00:00",
+      "size": 4133133
+    },
     "D98A3360FB38DB5D": {
       "version": "rls-18.6.0.5830249.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -343818,6 +345183,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-11-20T21:57:31+00:00",
       "size": 767264
+    },
+    "DA196BFF5E5DE19F": {
+      "version": "rls-19.2.0.6078549.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-03T19:41:03+00:00",
+      "size": 7380577
     },
     "DA42FC66631D0C24": {
       "version": "rls-18.1.0.5330479.Set18.Shipping.pbe",
@@ -344037,6 +345414,18 @@
       "timestamp": "2026-11-10T16:57:23+00:00",
       "size": 488215
     },
+    "E4840B1338BF2C82": {
+      "version": "rls-19.2.0.6059170.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-01T18:37:36+00:00",
+      "size": 4545728
+    },
     "E4A84B3B210061F2": {
       "version": "rls-18.1.0.5328816.Set18.Shipping.pbe",
       "realms": [
@@ -344060,6 +345449,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-11-05T16:46:03+00:00",
       "size": 420708
+    },
+    "E4DD27980B80777D": {
+      "version": "rls-19.2.0.6089164.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-04T19:17:53+00:00",
+      "size": 4058964
     },
     "E5920CE753C99CD2": {
       "version": "rls-18.5.0.5757307.Set18FullPC.Shipping.live",
@@ -344251,6 +345652,18 @@
       "timestamp": "2026-08-26T18:19:34+00:00",
       "size": 242876
     },
+    "E81EA8C497B3408A": {
+      "version": "rls-19.2.0.6064077.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-02T03:34:45+00:00",
+      "size": 4132272
+    },
     "E8A3A4B606283DF8": {
       "version": "rls-18.7.0.5950283.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -344348,6 +345761,29 @@
       "artifact_type": "client",
       "timestamp": "2026-08-17T18:41:19+00:00",
       "size": 414619
+    },
+    "EB87D6806DA5CAAB": {
+      "version": "rls-19.1.0.6056524.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-ME1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-01T19:10:36+00:00",
+      "size": 6044939
     },
     "EB9CB3EA6554EAA9": {
       "version": "rls-18.7.0.5910897.Set18FullPC.Shipping.pbe",
@@ -344767,6 +346203,32 @@
       "timestamp": "2026-10-16T18:36:30+00:00",
       "size": 418167
     },
+    "F80149471503DEC9": {
+      "version": "rls-19.1.0.6086653.Set19.Shipping.live",
+      "realms": [
+        "live-BR1",
+        "live-EUN1",
+        "live-EUW1",
+        "live-JP1",
+        "live-KR",
+        "live-LA1",
+        "live-LA2",
+        "live-ME1",
+        "live-NA1",
+        "live-OC1",
+        "live-RU",
+        "live-SG2",
+        "live-TR1",
+        "live-TW2",
+        "live-VN2"
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "artifact_type": "streaminginstall",
+      "timestamp": "2026-12-04T17:51:10+00:00",
+      "size": 2437979
+    },
     "F99E355E3CBB297B": {
       "version": "rls-18.6.0.5830249.Set18FullPC.Shipping.pbe",
       "realms": [
@@ -344828,6 +346290,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-10-27T16:03:31+00:00",
       "size": 412730
+    },
+    "FB9922DC986F214F": {
+      "version": "rls-19.1.0.6054372.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-01T04:03:46+00:00",
+      "size": 4104157
     },
     "FBA2160DA3BE9734": {
       "version": "rls-18.4.0.5577150.Set18FullPC.Shipping.pbe",
@@ -345019,6 +346493,18 @@
       "timestamp": "2026-08-27T18:40:14+00:00",
       "size": 273689
     },
+    "FEB7D594D5CCA9F6": {
+      "version": "rls-19.2.0.6064077.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Mac"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-02T03:34:48+00:00",
+      "size": 4063682
+    },
     "FF697355829E3477": {
       "version": "rls-18.7.0.5964148.Set18FullPC.Shipping.live",
       "realms": [
@@ -345044,6 +346530,18 @@
       "artifact_type": "streaminginstall",
       "timestamp": "2026-11-17T19:17:40+00:00",
       "size": 543366
+    },
+    "FFCA123B04970C5C": {
+      "version": "rls-19.2.0.6089164.Set19.Shipping.pbe",
+      "realms": [
+        "pbe-global"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "client",
+      "timestamp": "2026-12-04T19:17:50+00:00",
+      "size": 6414216
     }
   },
   "valorant": {
@@ -345568,6 +347066,24 @@
       "artifact_type": "valorant-client",
       "timestamp": "2022-05-25T22:14:20+00:00",
       "size": 15884025
+    },
+    "1559405B13B67E2B": {
+      "version": "13.11.00.6022148",
+      "realms": [
+        "ap",
+        "br",
+        "eu",
+        "kr",
+        "latam",
+        "na",
+        "valtmnt-01"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "artifact_type": "valorant-client",
+      "timestamp": "2026-11-24T02:19:56+00:00",
+      "size": 17221043
     },
     "156603F8CD75006A": {
       "version": "01.00.0.0440041",
