@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import sys, subprocess, importlib, shutil, os, time, tkinter as _tk, tkinter.messagebox as _mb
+import sys, subprocess, importlib, shutil, os, time, tkinter as _tk, tkinter.messagebox as _mb, tkinter.filedialog as _fd
 
 def _ensure_packages(packages, gui_log_callback=None):
     missing=[]
@@ -88,6 +88,10 @@ TOOL_URLS={
 }
 CATALOG_URL="https://raw.githubusercontent.com/RiotArchiveProject/catalog-download-script/refs/heads/main/catalog.json"
 
+SCRIPT_VERSION="1.0.0.0a"
+SCRIPT_PATH=Path(__file__).resolve()
+SCRIPT_URL="https://raw.githubusercontent.com/RiotArchiveProject/catalog-download-script/refs/heads/main/download-manager.py"
+
 for d in (TOOLS_DIR,CACHE_DIR,ARCHIVE_DIR,BUILDS_DIR):
     d.mkdir(parents=True,exist_ok=True)
 
@@ -131,9 +135,25 @@ def normalize_platform(entry):
         return str(plat)
     return "unknown"
 
+def normalize_architecture(entry):
+    if not isinstance(entry,dict):
+        return ""
+    val=entry.get("architectures") if entry.get("architectures") is not None else entry.get("architecture")
+    if isinstance(val,(list,tuple)):
+        return ",".join(str(a).strip() for a in val if a)
+    if val:
+        return str(val).strip()
+    return ""
+
+
 def parse_timestamp(ts):
+    if not ts or not isinstance(ts,str):
+        return None
     try:
-        return datetime.fromisoformat(ts)
+        dt=datetime.fromisoformat(ts.replace("Z","+00:00"))
+        if dt.tzinfo is not None:
+            dt=dt.replace(tzinfo=None)
+        return dt
     except Exception:
         try:
             return datetime.strptime(ts,"%Y-%m-%dT%H:%M:%S")
@@ -147,6 +167,8 @@ def sanitize_artifact(a):
     return re.sub(r'[:*?"<>|/\\]',"",str(a or "unknown"))
 
 def human_mb(bytes_val):
+    if bytes_val in (None,""):
+        return ""
     try:
         mb=int(bytes_val)/1024/1024
     except Exception:
@@ -166,9 +188,42 @@ def human_readable_bytes(n):
         return f"{n/1024**2:.2f} MB"
     return f"{n/1024**3:.2f} GB"
 
+def get_script_version():
+    ver=globals().get("SCRIPT_VERSION","")
+    if isinstance(ver,str) and ver.strip():
+        return sanitize_artifact(ver.strip())
+    return "unversioned"
+
 def download_tools_and_catalog(progress_callback=None):
     TOOLS_DIR.mkdir(parents=True,exist_ok=True)
     success=True
+    script_updated=False
+    try:
+        if progress_callback:
+            progress_callback(f"Checking {SCRIPT_PATH.name} for updates...")
+        r=requests.get(f"{SCRIPT_URL}?t={int(time.time())}",timeout=30)
+        r.raise_for_status()
+        remote_bytes=r.content
+        local_bytes=SCRIPT_PATH.read_bytes() if SCRIPT_PATH.exists() else b""
+        if local_bytes.replace(b"\r\n",b"\n")!=remote_bytes.replace(b"\r\n",b"\n"):
+            ver=get_script_version()
+            old_name=f"{SCRIPT_PATH.stem}.{ver}-old{SCRIPT_PATH.suffix}"
+            old_path=SCRIPT_PATH.with_name(old_name)
+            if old_path.exists():
+                old_path=SCRIPT_PATH.with_name(f"{SCRIPT_PATH.stem}.{ver}-{int(time.time())}-old{SCRIPT_PATH.suffix}")
+            if SCRIPT_PATH.exists():
+                SCRIPT_PATH.replace(old_path)
+            SCRIPT_PATH.write_bytes(remote_bytes)
+            script_updated=True
+            if progress_callback:
+                progress_callback(f"{SCRIPT_PATH.name} updated (old saved as {old_path.name}).")
+        else:
+            if progress_callback:
+                progress_callback(f"{SCRIPT_PATH.name} up to date.")
+    except Exception as ex:
+        success=False
+        if progress_callback:
+            progress_callback(f"[Warn] Failed to check/update {SCRIPT_PATH.name}: {ex}")
     try:
         if progress_callback:
             progress_callback("Fetching catalog.json...")
@@ -201,7 +256,7 @@ def download_tools_and_catalog(progress_callback=None):
             success=False
             if progress_callback:
                 progress_callback(f"[Warn] Failed to download {local_path.name}: {ex}")
-    return success
+    return success,script_updated
 
 def download_manifest(project: str, manifest_id: str, dest_base=CACHE_DIR):
     url=f"https://{project}.secure.dyn.riotcdn.net/channels/public/releases/{manifest_id}.manifest"
@@ -219,25 +274,31 @@ def download_manifest(project: str, manifest_id: str, dest_base=CACHE_DIR):
     except Exception:
         return None
 
-def run_rman_dl_cmd(project,manifest_path:Path,outdir:Path,langs=None,file_filter=None,mode="download",multithreaded=False,jobs=None,cdn_workers=None):
+def run_rman_dl_cmd(project, manifest_path: Path, outdir: Path, langs=None, file_filter=None, mode="download", multithreaded=False, jobs=None, cdn_workers=None, use_cache=True, archive_bundle_path=None):
     if not RMAN_DL.exists():
         raise FileNotFoundError(f"rman-dl not found at {RMAN_DL}")
-    cmd=[str(RMAN_DL)]
+    cmd = [str(RMAN_DL)]
     if langs:
-        cmd+=["-l",langs]
+        cmd += ["-l", langs]
     if file_filter:
-        cmd+=["-p",file_filter]
-    if mode=="archive":
-        cmd+=["--cache-readonly"]
-        cache_path=ARCHIVE_DIR/project/"bundles"/f"{project}.bundle"
-        cache_path.parent.mkdir(parents=True,exist_ok=True)
-        cmd+=["--cache",str(cache_path)]
+        cmd += ["-p", file_filter]
+    if mode == "archive":
+        # Always enforce cache flags in archive mode regardless of use_cache
+        cmd += ["--cache-readonly"]
+        if archive_bundle_path:
+            cache_path = Path(archive_bundle_path)
+        else:
+            cache_path = ARCHIVE_DIR / project / "bundles" / f"{project}.bundle"
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cmd += ["--cache", str(cache_path)]
     else:
-        cmd+=["--cdn",f"https://{project}.secure.dyn.riotcdn.net/channels/public"]
-        cache_path=CACHE_DIR/project/"bundles"/f"{project}-cache.bundle"
-        cache_path.parent.mkdir(parents=True,exist_ok=True)
-        cmd+=["--cache",str(cache_path)]
-    cmd+=[str(manifest_path),str(outdir)]
+        cmd += ["--cdn", f"https://{project}.secure.dyn.riotcdn.net/channels/public"]
+        if use_cache:
+            cache_path = CACHE_DIR / project / "bundles" / f"{project}-cache.bundle"
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            cmd += ["--cache", str(cache_path)]
+    cmd += [str(manifest_path), str(outdir)]
+
     if multithreaded:
         try:
             j_val=int(jobs) if jobs is not None else RMAN_DL_JOBS
@@ -338,7 +399,7 @@ def compute_manifest_size_from_metadata(project,manifest_id,selected_langs=None,
 class DownloadManagerGUI(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Download Manager")
+        self.title(f"Download Manager ({get_script_version()})")
         self.geometry("1200x760")
         self.minsize(900,520)
         self.catalog={}
@@ -355,6 +416,7 @@ class DownloadManagerGUI(tk.Tk):
         self._preserve_selection=None
         self.running_procs=[]
         self.multithread_var=tk.BooleanVar(value=self.prefs.get("multithreaded",False))
+        self.use_cache_var=tk.BooleanVar(value=self.prefs.get("use_cache",True))
         self._abort_all_requested=False
         self._abort_current_requested=False
         self._notes_save_after_id=None
@@ -365,158 +427,191 @@ class DownloadManagerGUI(tk.Tk):
         self.protocol("WM_DELETE_WINDOW",self._on_close)
 
     def _build_ui(self):
-        top_toolbar=ttk.Frame(self)
-        top_toolbar.pack(side=tk.TOP,fill=tk.X)
-        self.update_btn=ttk.Button(top_toolbar,text="Update Catalog & Tools",command=self._on_update_catalog)
-        self.update_btn.pack(side=tk.LEFT,padx=4,pady=4)
-        ttk.Button(top_toolbar,text="Credits",command=self._on_credits).pack(side=tk.LEFT,padx=4,pady=4)
-        ttk.Label(top_toolbar,text="Mode:").pack(side=tk.LEFT,padx=(10,2))
+        # --- Top Toolbar (2 logical rows so nothing clips on startup) ---
+        toolbar_container=ttk.Frame(self)
+        toolbar_container.pack(side=tk.TOP,fill=tk.X,padx=6,pady=(4,2))
+
+        row1=ttk.Frame(toolbar_container)
+        row1.pack(side=tk.TOP,fill=tk.X,pady=(0,3))
+        self.update_btn=ttk.Button(row1,text="Update Catalog & Tools",command=self._on_update_catalog)
+        self.update_btn.pack(side=tk.LEFT,padx=(0,4))
+        ttk.Button(row1,text="Credits",command=self._on_credits).pack(side=tk.LEFT,padx=4)
+        ttk.Separator(row1,orient=tk.VERTICAL).pack(side=tk.LEFT,fill=tk.Y,padx=8,pady=2)
+        ttk.Label(row1,text="Mode:").pack(side=tk.LEFT,padx=(0,4))
         self.mode_var=tk.StringVar(value="download")
-        mode_combo=ttk.Combobox(top_toolbar,textvariable=self.mode_var,values=["download","archive"],state="readonly",width=10)
-        mode_combo.pack(side=tk.LEFT,padx=2)
+        mode_combo=ttk.Combobox(row1,textvariable=self.mode_var,values=["download","archive"],state="readonly",width=10)
+        mode_combo.pack(side=tk.LEFT,padx=(0,8))
         mode_combo.bind("<<ComboboxSelected>>",self._on_mode_change)
-        ttk.Button(top_toolbar,text="Select All",command=self._select_all_filtered).pack(side=tk.LEFT,padx=6)
-        ttk.Button(top_toolbar,text="Clear Selections",command=self._clear_selections).pack(side=tk.LEFT,padx=6)
-        ttk.Button(top_toolbar,text="Download Selected",command=self._on_run_rman_dl).pack(side=tk.LEFT,padx=6)
-        ttk.Button(top_toolbar,text="Abort (Current)",command=self._abort_current_proc).pack(side=tk.LEFT,padx=6)
-        ttk.Button(top_toolbar,text="Abort (All)",command=self._abort_all_procs).pack(side=tk.LEFT,padx=6)
-        ttk.Checkbutton(top_toolbar,text="Multithreaded",variable=self.multithread_var).pack(side=tk.LEFT,padx=6)
+        ttk.Checkbutton(row1,text="Multithreaded",variable=self.multithread_var,command=self._save_window_prefs_debounced).pack(side=tk.LEFT,padx=6)
+        self.use_cache_chk=ttk.Checkbutton(row1,text="Use Cache Bundle",variable=self.use_cache_var,command=self._save_window_prefs_debounced)
+        self.use_cache_chk.pack(side=tk.LEFT,padx=6)
 
+        row2=ttk.Frame(toolbar_container)
+        row2.pack(side=tk.TOP,fill=tk.X,pady=(2,2))
+        ttk.Button(row2,text="Select All",command=self._select_all_filtered).pack(side=tk.LEFT,padx=(0,4))
+        ttk.Button(row2,text="Clear Selections",command=self._clear_selections).pack(side=tk.LEFT,padx=4)
+        ttk.Separator(row2,orient=tk.VERTICAL).pack(side=tk.LEFT,fill=tk.Y,padx=8,pady=2)
+        ttk.Button(row2,text="Download Selected",command=self._on_run_rman_dl).pack(side=tk.LEFT,padx=4)
+        ttk.Button(row2,text="Abort (Current)",command=self._abort_current_proc).pack(side=tk.LEFT,padx=4)
+        ttk.Button(row2,text="Abort (All)",command=self._abort_all_procs).pack(side=tk.LEFT,padx=4)
+
+        ttk.Separator(self,orient=tk.HORIZONTAL).pack(side=tk.TOP,fill=tk.X,pady=(2,0))
+
+        # --- Main 3-Pane Split with Balanced Weights & Minimum Sizes ---
         self.main_pane=ttk.PanedWindow(self,orient=tk.HORIZONTAL)
-        self.main_pane.pack(fill=tk.BOTH,expand=True)
+        self.main_pane.pack(fill=tk.BOTH,expand=True,pady=(2,0))
 
-        left_frame=ttk.Frame(self.main_pane,width=200)
-        self.main_pane.add(left_frame,weight=1)
-        mid_frame=ttk.Frame(self.main_pane)
-        self.main_pane.add(mid_frame,weight=3)
-        right_frame=ttk.Frame(self.main_pane,width=320)
+        left_frame=ttk.Frame(self.main_pane,width=240)
+        self.main_pane.add(left_frame,weight=2)
+        mid_frame=ttk.Frame(self.main_pane,width=720)
+        self.main_pane.add(mid_frame,weight=6)
+        right_frame=ttk.Frame(self.main_pane,width=240)
         self.main_pane.add(right_frame,weight=2)
 
-        ttk.Label(left_frame,text="Projects").pack(anchor=tk.W,padx=6,pady=(6,0))
+        # --- Left Pane: Projects List (wider default + horizontal scroll) ---
+        ttk.Label(left_frame,text="Projects").pack(anchor=tk.W,padx=6,pady=(4,2))
         proj_frame=ttk.Frame(left_frame)
-        proj_frame.pack(fill=tk.BOTH,expand=True,padx=6,pady=6)
-        self.project_listbox=tk.Listbox(proj_frame,exportselection=False)
+        proj_frame.pack(fill=tk.BOTH,expand=True,padx=6,pady=(0,6))
+        self.project_listbox=tk.Listbox(proj_frame,exportselection=False,width=28)
+        proj_scroll_y=ttk.Scrollbar(proj_frame,orient=tk.VERTICAL,command=self.project_listbox.yview)
+        proj_scroll_x=ttk.Scrollbar(proj_frame,orient=tk.HORIZONTAL,command=self.project_listbox.xview)
+        self.project_listbox.config(yscrollcommand=proj_scroll_y.set,xscrollcommand=proj_scroll_x.set)
+        proj_scroll_y.pack(side=tk.RIGHT,fill=tk.Y)
+        proj_scroll_x.pack(side=tk.BOTTOM,fill=tk.X)
         self.project_listbox.pack(side=tk.LEFT,fill=tk.BOTH,expand=True)
         self.project_listbox.bind("<<ListboxSelect>>",lambda e:self._on_project_select())
-        proj_scroll=ttk.Scrollbar(proj_frame,orient=tk.VERTICAL,command=self.project_listbox.yview)
-        proj_scroll.pack(side=tk.RIGHT,fill=tk.Y)
-        self.project_listbox.config(yscrollcommand=proj_scroll.set)
 
-        mid_top=ttk.Frame(mid_frame)
-        mid_top.pack(fill=tk.X,padx=6,pady=(6,0))
+        # --- Middle Pane: Compact Filter Grid ---
+        filter_box=ttk.LabelFrame(mid_frame,text="Filters")
+        filter_box.pack(fill=tk.X,padx=6,pady=(4,4))
+        for col_idx in (1,4,7):
+            filter_box.columnconfigure(col_idx,weight=1)
 
-        fframe2=ttk.Frame(mid_top)
-        fframe2.pack(fill=tk.X,pady=(0,4))
-
-        ttk.Label(fframe2,text="Version").grid(row=0,column=0,padx=2)
+        ttk.Label(filter_box,text="Version:").grid(row=0,column=0,sticky=tk.W,padx=(6,2),pady=3)
         self.filter_version=tk.StringVar()
-        v_entry=ttk.Entry(fframe2,textvariable=self.filter_version,width=12)
-        v_entry.grid(row=1,column=0,padx=2)
+        ttk.Entry(filter_box,textvariable=self.filter_version,width=14).grid(row=0,column=1,columnspan=2,sticky=tk.EW,padx=(0,8),pady=3)
         self.filter_version.trace_add("write",lambda *a:self._on_filter_change())
 
-        ttk.Label(fframe2,text="Year").grid(row=0,column=1,padx=2)
+        ttk.Label(filter_box,text="Year:").grid(row=0,column=3,sticky=tk.W,padx=(4,2),pady=3)
         self.filter_year=tk.StringVar()
-        y_entry=ttk.Entry(fframe2,textvariable=self.filter_year,width=8)
-        y_entry.grid(row=1,column=1,padx=2)
+        ttk.Entry(filter_box,textvariable=self.filter_year,width=8).grid(row=0,column=4,sticky=tk.EW,padx=(0,2),pady=3)
         self.filter_year.trace_add("write",lambda *a:self._on_filter_change())
-        ttk.Button(fframe2,text="...",width=2,command=self._open_year_popup).grid(row=1,column=2,padx=2)
+        ttk.Button(filter_box,text="...",width=2,command=self._open_year_popup).grid(row=0,column=5,padx=(0,8),pady=3)
 
-        ttk.Label(fframe2,text="Size").grid(row=0,column=3,padx=2)
+        ttk.Label(filter_box,text="Size:").grid(row=0,column=6,sticky=tk.W,padx=(4,2),pady=3)
         self.filter_size=tk.StringVar()
-        s_entry=ttk.Entry(fframe2,textvariable=self.filter_size,width=10)
-        s_entry.grid(row=1,column=3,padx=2)
+        ttk.Entry(filter_box,textvariable=self.filter_size,width=10).grid(row=0,column=7,columnspan=2,sticky=tk.EW,padx=(0,6),pady=3)
         self.filter_size.trace_add("write",lambda *a:self._on_filter_change())
 
-        ttk.Label(fframe2,text="Platform(s)").grid(row=0,column=4,padx=2)
+        ttk.Label(filter_box,text="Platform(s):").grid(row=1,column=0,sticky=tk.W,padx=(6,2),pady=3)
         self.filter_platform=tk.StringVar()
-        p_entry=ttk.Entry(fframe2,textvariable=self.filter_platform,width=14)
-        p_entry.grid(row=1,column=4,padx=2)
+        ttk.Entry(filter_box,textvariable=self.filter_platform,width=12).grid(row=1,column=1,sticky=tk.EW,padx=(0,2),pady=3)
         self.filter_platform.trace_add("write",lambda *a:self._on_filter_change())
-        ttk.Button(fframe2,text="...",width=2,command=self._open_platform_popup).grid(row=1,column=5,padx=2)
+        ttk.Button(filter_box,text="...",width=2,command=self._open_platform_popup).grid(row=1,column=2,padx=(0,8),pady=3)
 
-        ttk.Label(fframe2,text="Realms").grid(row=0,column=6,padx=2)
-        self.filter_realms=tk.StringVar()
-        r_entry=ttk.Entry(fframe2,textvariable=self.filter_realms,width=14)
-        r_entry.grid(row=1,column=6,padx=2)
-        self.filter_realms.trace_add("write",lambda *a:self._on_filter_change())
-        ttk.Button(fframe2,text="...",width=2,command=self._open_realms_popup).grid(row=1,column=7,padx=2)
+        ttk.Label(filter_box,text="Architecture:").grid(row=1,column=3,sticky=tk.W,padx=(4,2),pady=3)
+        self.filter_architecture=tk.StringVar()
+        ttk.Entry(filter_box,textvariable=self.filter_architecture,width=12).grid(row=1,column=4,sticky=tk.EW,padx=(0,2),pady=3)
+        self.filter_architecture.trace_add("write",lambda *a:self._on_filter_change())
+        ttk.Button(filter_box,text="...",width=2,command=self._open_architecture_popup).grid(row=1,column=5,padx=(0,8),pady=3)
 
-        ttk.Label(fframe2,text="Artifact").grid(row=0,column=8,padx=2)
+        ttk.Label(filter_box,text="Artifact:").grid(row=1,column=6,sticky=tk.W,padx=(4,2),pady=3)
         self.filter_artifact=tk.StringVar()
-        a_entry=ttk.Entry(fframe2,textvariable=self.filter_artifact,width=12)
-        a_entry.grid(row=1,column=8,padx=2)
+        ttk.Entry(filter_box,textvariable=self.filter_artifact,width=12).grid(row=1,column=7,sticky=tk.EW,padx=(0,2),pady=3)
         self.filter_artifact.trace_add("write",lambda *a:self._on_filter_change())
-        ttk.Button(fframe2,text="...",width=2,command=self._open_artifact_popup).grid(row=1,column=9,padx=2)
+        ttk.Button(filter_box,text="...",width=2,command=self._open_artifact_popup).grid(row=1,column=8,padx=(0,6),pady=3)
 
-        page_controls_frame=ttk.Frame(fframe2)
-        page_controls_frame.grid(row=0,column=10,rowspan=2,padx=(12,0),sticky=tk.E)
-        for child in fframe2.winfo_children():
-            child.grid_configure(padx=6, pady=4, sticky=tk.W)
+        ttk.Label(filter_box,text="Realms:").grid(row=2,column=0,sticky=tk.W,padx=(6,2),pady=3)
+        self.filter_realms=tk.StringVar()
+        ttk.Entry(filter_box,textvariable=self.filter_realms,width=12).grid(row=2,column=1,columnspan=7,sticky=tk.EW,padx=(0,2),pady=3)
+        self.filter_realms.trace_add("write",lambda *a:self._on_filter_change())
+        ttk.Button(filter_box,text="...",width=2,command=self._open_realms_popup).grid(row=2,column=8,padx=(0,6),pady=3)
+
+        # --- Middle Pane: Entries Table + Pagination Bar ---
+        entries_hdr=ttk.Frame(mid_frame)
+        entries_hdr.pack(fill=tk.X,padx=6,pady=(2,0))
+        ttk.Label(entries_hdr,text="Entries").pack(side=tk.LEFT)
+        page_controls_frame=ttk.Frame(entries_hdr)
+        page_controls_frame.pack(side=tk.RIGHT)
         ttk.Label(page_controls_frame,text="Page size:").pack(side=tk.LEFT)
-        page_combo=ttk.Combobox(page_controls_frame,textvariable=self.page_size,values=[str(x) for x in self.page_size_options],width=6,state="readonly")
+        page_combo=ttk.Combobox(page_controls_frame,textvariable=self.page_size,values=[str(x) for x in self.page_size_options],width=5,state="readonly")
         page_combo.pack(side=tk.LEFT,padx=4)
         page_combo.bind("<<ComboboxSelected>>",lambda e:self._on_page_size_change())
-        ttk.Button(page_controls_frame,text="Prev",command=self._prev_page).pack(side=tk.LEFT,padx=4)
-        ttk.Button(page_controls_frame,text="Next",command=self._next_page).pack(side=tk.LEFT,padx=4)
-        self.page_entry=ttk.Entry(page_controls_frame,width=8)
-        self.page_entry.pack(side=tk.LEFT,padx=(6,0))
+        ttk.Button(page_controls_frame,text="Prev",width=5,command=self._prev_page).pack(side=tk.LEFT,padx=2)
+        ttk.Button(page_controls_frame,text="Next",width=5,command=self._next_page).pack(side=tk.LEFT,padx=2)
+        self.page_entry=ttk.Entry(page_controls_frame,width=7,justify=tk.CENTER)
+        self.page_entry.pack(side=tk.LEFT,padx=(4,0))
         self.page_entry.bind("<Return>",lambda e:self._goto_page())
 
-        ttk.Label(mid_frame,text="Entries").pack(anchor=tk.W,padx=6,pady=(0,0))
-        cols=("Download","ManifestID","Version","Timestamp","Size","Platform","Realms","ArtifactType")
+        cols=("Download","ManifestID","Version","Timestamp","Size","Platform","Architecture","Realms","ArtifactType")
         tree_frame=ttk.Frame(mid_frame)
-        tree_frame.pack(fill=tk.BOTH,expand=True,padx=6,pady=6)
+        tree_frame.pack(fill=tk.BOTH,expand=True,padx=6,pady=(4,2))
         self.tree=ttk.Treeview(tree_frame,columns=cols,show="headings",selectmode="extended")
-        self.tree.pack(side=tk.LEFT,fill=tk.BOTH,expand=True)
         tree_v=ttk.Scrollbar(tree_frame,orient=tk.VERTICAL,command=self.tree.yview)
-        tree_v.pack(side=tk.RIGHT,fill=tk.Y)
-        tree_h=ttk.Scrollbar(mid_frame,orient=tk.HORIZONTAL,command=self.tree.xview)
-        tree_h.pack(fill=tk.X,padx=6)
+        tree_h=ttk.Scrollbar(tree_frame,orient=tk.HORIZONTAL,command=self.tree.xview)
         self.tree.config(yscrollcommand=tree_v.set,xscrollcommand=tree_h.set)
+        tree_v.pack(side=tk.RIGHT,fill=tk.Y)
+        tree_h.pack(side=tk.BOTTOM,fill=tk.X)
+        self.tree.pack(side=tk.LEFT,fill=tk.BOTH,expand=True)
         self._col_min_widths={
-            "Download":60,"ManifestID":140,"Version":140,"Timestamp":160,"Size":90,"Platform":140,"Realms":140,"ArtifactType":120,
+            "Download":65,"ManifestID":130,"Version":120,"Timestamp":150,"Size":80,"Platform":100,"Architecture":95,"Realms":110,"ArtifactType":100,
         }
         for c in cols:
             self.tree.heading(c,text=c,command=lambda _c=c:self._on_column_click(_c))
-            self.tree.column(c,width=self._col_min_widths.get(c,100),anchor=tk.W,minwidth=self._col_min_widths.get(c,80))
+            self.tree.column(c,width=self._col_min_widths.get(c,100),anchor=tk.W,minwidth=self._col_min_widths.get(c,60),stretch=False)
         self.tree.bind("<<TreeviewSelect>>",lambda e:self._on_entry_select())
         self.tree.bind("<Button-1>",self._on_tree_click,add="+")
 
+        # --- Middle Pane: Status / Log ---
         status_frame=ttk.Frame(mid_frame)
-        status_frame.pack(fill=tk.BOTH,padx=6,pady=(0,6))
+        status_frame.pack(fill=tk.X,padx=6,pady=(2,6))
         ttk.Label(status_frame,text="Status / Log:").pack(anchor=tk.W)
         log_frame=ttk.Frame(status_frame)
         log_frame.pack(fill=tk.BOTH,expand=True)
-        self.log_text=tk.Text(log_frame,height=8,wrap=tk.NONE)
-        self.log_text.pack(side=tk.LEFT,fill=tk.BOTH,expand=True)
+        self.log_text=tk.Text(log_frame,height=7,wrap=tk.NONE)
         log_v=ttk.Scrollbar(log_frame,orient=tk.VERTICAL,command=self.log_text.yview)
-        log_v.pack(side=tk.RIGHT,fill=tk.Y)
-        log_h=ttk.Scrollbar(status_frame,orient=tk.HORIZONTAL,command=self.log_text.xview)
-        log_h.pack(fill=tk.X)
+        log_h=ttk.Scrollbar(log_frame,orient=tk.HORIZONTAL,command=self.log_text.xview)
         self.log_text.config(yscrollcommand=log_v.set,xscrollcommand=log_h.set)
+        log_v.pack(side=tk.RIGHT,fill=tk.Y)
+        log_h.pack(side=tk.BOTTOM,fill=tk.X)
+        self.log_text.pack(side=tk.LEFT,fill=tk.BOTH,expand=True)
 
-        cache_info_frame=ttk.Frame(right_frame)
-        cache_info_frame.pack(fill=tk.X,padx=6,pady=(6,0))
-        ttk.Label(cache_info_frame,text="Cache Info").grid(row=0,column=0,sticky=tk.W)
+        # --- Right Pane: Compact Cache Info + Slimmer Notes ---
+        cache_info_frame=ttk.LabelFrame(right_frame,text="Cache Info")
+        cache_info_frame.pack(fill=tk.X,padx=6,pady=(4,4))
         self.cache_count_var=tk.StringVar(value="Manifests: 0")
         self.cache_size_var=tk.StringVar(value="Cache size: 0 B")
         self.cache_bundle_var=tk.StringVar(value="Bundle: (none)")
-        ttk.Label(cache_info_frame,textvariable=self.cache_count_var).grid(row=1,column=0,sticky=tk.W,padx=(0,4))
-        ttk.Label(cache_info_frame,textvariable=self.cache_size_var).grid(row=1,column=1,sticky=tk.W,padx=(0,4))
-        ttk.Label(cache_info_frame,textvariable=self.cache_bundle_var).grid(row=1,column=2,sticky=tk.W,padx=(0,4))
+        ttk.Label(cache_info_frame,textvariable=self.cache_count_var).pack(anchor=tk.W,padx=6,pady=(2,0))
+        ttk.Label(cache_info_frame,textvariable=self.cache_size_var).pack(anchor=tk.W,padx=6)
+        ttk.Label(cache_info_frame,textvariable=self.cache_bundle_var).pack(anchor=tk.W,padx=6,pady=(0,4))
         btn_frame=ttk.Frame(cache_info_frame)
-        btn_frame.grid(row=2,column=0,columnspan=3,pady=(6,0),sticky=tk.W)
-        ttk.Button(btn_frame,text="Refresh Cache Info",command=self._refresh_cache_info).pack(side=tk.LEFT,padx=4)
-        ttk.Button(btn_frame,text="Clear Cache (project)",command=self._clear_cache_for_project).pack(side=tk.LEFT,padx=4)
+        btn_frame.pack(fill=tk.X,padx=6,pady=(0,6))
+        ttk.Button(btn_frame,text="Refresh",command=self._refresh_cache_info).pack(side=tk.LEFT,padx=(0,4))
+        ttk.Button(btn_frame,text="Clear Cache",command=self._clear_cache_for_project).pack(side=tk.LEFT)
 
-        ttk.Label(right_frame,text="Notes").pack(anchor=tk.W,padx=6,pady=(6,0))
+        archive_info_frame=ttk.LabelFrame(right_frame,text="Archive Paths")
+        archive_info_frame.pack(fill=tk.X,padx=6,pady=(0,4))
+        archive_info_frame.columnconfigure(1,weight=1)
+        ttk.Label(archive_info_frame,text="Bundle:").grid(row=0,column=0,sticky=tk.W,padx=(6,4),pady=(4,2))
+        self.archive_bundle_path_var=tk.StringVar()
+        ttk.Entry(archive_info_frame,textvariable=self.archive_bundle_path_var).grid(row=0,column=1,sticky=tk.EW,pady=(4,2))
+        ttk.Button(archive_info_frame,text="...",width=2,command=self._browse_archive_bundle).grid(row=0,column=2,padx=(4,6),pady=(4,2))
+        ttk.Label(archive_info_frame,text="Manifests:").grid(row=1,column=0,sticky=tk.W,padx=(6,4),pady=(2,6))
+        self.archive_releases_path_var=tk.StringVar()
+        ttk.Entry(archive_info_frame,textvariable=self.archive_releases_path_var).grid(row=1,column=1,sticky=tk.EW,pady=(2,6))
+        ttk.Button(archive_info_frame,text="...",width=2,command=self._browse_archive_releases).grid(row=1,column=2,padx=(4,6),pady=(2,6))
+        self.archive_bundle_path_var.trace_add("write",lambda *a:self._on_archive_paths_change())
+        self.archive_releases_path_var.trace_add("write",lambda *a:self._on_archive_paths_change())
+
+        ttk.Label(right_frame,text="Project Notes").pack(anchor=tk.W,padx=6,pady=(2,2))
         details_frame=ttk.Frame(right_frame)
-        details_frame.pack(fill=tk.BOTH,expand=True,padx=6,pady=6)
-        self.notes_text=tk.Text(details_frame,height=20,wrap=tk.WORD,undo=True)
-        self.notes_text.pack(side=tk.LEFT,fill=tk.BOTH,expand=True)
+        details_frame.pack(fill=tk.BOTH,expand=True,padx=6,pady=(0,6))
+        self.notes_text=tk.Text(details_frame,width=26,height=15,wrap=tk.WORD,undo=True)
         det_v=ttk.Scrollbar(details_frame,orient=tk.VERTICAL,command=self.notes_text.yview)
-        det_v.pack(side=tk.RIGHT,fill=tk.Y)
         self.notes_text.config(yscrollcommand=det_v.set)
+        det_v.pack(side=tk.RIGHT,fill=tk.Y)
+        self.notes_text.pack(side=tk.LEFT,fill=tk.BOTH,expand=True)
         self.notes_text.bind("<<Modified>>",self._on_notes_modified)
 
         self.status_var=tk.StringVar(value="Ready")
@@ -530,15 +625,30 @@ class DownloadManagerGUI(tk.Tk):
         self.tree.tag_configure("incache",background="#f0f0f0")
 
     def _log(self,text):
-        self.log_text.insert(tk.END,text+"\n")
-        self.log_text.see(tk.END)
-        self._set_status(text)
+        def _append():
+            self.log_text.insert(tk.END,text+"\n")
+            line_count=int(self.log_text.index("end-1c").split(".")[0])
+            if line_count>5000:
+                self.log_text.delete("1.0",f"{line_count-5000}.0")
+            self.log_text.see(tk.END)
+            self.status_var.set(text)
+        if threading.current_thread() is threading.main_thread():
+            _append()
+        else:
+            self.after(0,_append)
 
     def _set_status(self,text):
-        self.status_var.set(text)
+        if threading.current_thread() is threading.main_thread():
+            self.status_var.set(text)
+        else:
+            self.after(0,lambda:self.status_var.set(text))
 
     def _on_mode_change(self,*_):
         self.current_mode=self.mode_var.get()
+        if self.current_mode=="archive":
+            self.use_cache_chk.config(state=tk.DISABLED)
+        else:
+            self.use_cache_chk.config(state=tk.NORMAL)
 
     def _on_update_catalog(self):
         popup=tk.Toplevel(self)
@@ -551,19 +661,34 @@ class DownloadManagerGUI(tk.Tk):
         close_btn=ttk.Button(popup,text="Close",state=tk.DISABLED,command=popup.destroy)
         close_btn.pack(pady=(0,8))
         def append(s):
-            txt.insert(tk.END,s+"\n"); txt.see(tk.END)
+            self.after(0,lambda:(txt.insert(tk.END,s+"\n"),txt.see(tk.END)))
+        def relaunch_new_script():
+            try:
+                self._on_close()
+            except Exception:
+                try:
+                    self.destroy()
+                except Exception:
+                    pass
+            subprocess.Popen([sys.executable,str(SCRIPT_PATH)]+sys.argv[1:],cwd=ROOT)
+            os._exit(0)
         def worker():
             append("Starting update...")
-            ok=download_tools_and_catalog(progress_callback=lambda s: append(s))
+            ok,script_updated=download_tools_and_catalog(progress_callback=lambda s: append(s))
             if ok:
                 append("Update completed successfully.")
             else:
                 append("Update finished with warnings or errors.")
+            if script_updated:
+                append("Relaunching updated script...")
+                self.after(500,relaunch_new_script)
+                return
             append("Reloading catalog...")
             self.after(100,self._load_catalog_into_ui)
             append("Done.")
-            close_btn.config(state=tk.NORMAL)
+            self.after(0,lambda:close_btn.config(state=tk.NORMAL))
         threading.Thread(target=worker,daemon=True).start()
+
 
     def _on_credits(self):
         popup=tk.Toplevel(self)
@@ -588,8 +713,12 @@ class DownloadManagerGUI(tk.Tk):
         self.catalog=load_catalog()
         projects=sorted(self.catalog.keys())
         self.project_listbox.delete(0,tk.END)
+        max_len=22
         for p in projects:
             self.project_listbox.insert(tk.END,p)
+            if len(p)>max_len:
+                max_len=len(p)
+        self.project_listbox.config(width=min(max_len+2,36))
         if projects:
             cur=self.selected_project
             if cur and cur in projects:
@@ -610,25 +739,85 @@ class DownloadManagerGUI(tk.Tk):
         project=self.project_listbox.get(idx)
         self.selected_project=project
         proj_prefs=self.prefs.get(project,{})
-        if proj_prefs:
-            self.filter_version.set(proj_prefs.get("version",""))
-            self.filter_year.set(proj_prefs.get("year",""))
-            self.filter_size.set(proj_prefs.get("size",""))
-            self.filter_platform.set(proj_prefs.get("platform",""))
-            self.filter_realms.set(proj_prefs.get("realms",""))
-            self.filter_artifact.set(proj_prefs.get("artifact",""))
-        else:
-            self.filter_version.set("")
-            self.filter_year.set("")
-            self.filter_size.set("")
-            self.filter_platform.set("")
-            self.filter_realms.set("")
-            self.filter_artifact.set("")
+        self._loading_project_prefs=True
+        try:
+            if proj_prefs:
+                self.filter_version.set(proj_prefs.get("version",""))
+                self.filter_year.set(proj_prefs.get("year",""))
+                self.filter_size.set(proj_prefs.get("size",""))
+                self.filter_platform.set(proj_prefs.get("platform",""))
+                self.filter_architecture.set(proj_prefs.get("architecture",""))
+                self.filter_realms.set(proj_prefs.get("realms",""))
+                self.filter_artifact.set(proj_prefs.get("artifact",""))
+                self.archive_bundle_path_var.set(proj_prefs.get("archive_bundle",""))
+                self.archive_releases_path_var.set(proj_prefs.get("archive_releases",""))
+            else:
+                self.filter_version.set("")
+                self.filter_year.set("")
+                self.filter_size.set("")
+                self.filter_platform.set("")
+                self.filter_architecture.set("")
+                self.filter_realms.set("")
+                self.filter_artifact.set("")
+                self.archive_bundle_path_var.set("")
+                self.archive_releases_path_var.set("")
+        finally:
+            self._loading_project_prefs=False
         self.marked.setdefault(project,set())
         self.current_page=1
         self._apply_filter()
         self._refresh_cache_info()
         self._load_project_notes()
+
+    def _browse_archive_bundle(self):
+        if not self.selected_project:
+            return
+        path=_fd.askopenfilename(
+            title=f"Select Archive Bundle ({self.selected_project})",
+            filetypes=[("Riot Bundle","*.bundle"),("All Files","*.*")]
+        )
+        if path:
+            self.archive_bundle_path_var.set(path)
+
+    def _browse_archive_releases(self):
+        if not self.selected_project:
+            return
+        path=_fd.askdirectory(
+            title=f"Select Archive Manifests Folder ({self.selected_project})"
+        )
+        if path:
+            self.archive_releases_path_var.set(path)
+
+    def _on_archive_paths_change(self):
+        if not self.selected_project or getattr(self,"_loading_project_prefs",False):
+            return
+        if hasattr(self,"_archive_save_after_id") and self._archive_save_after_id:
+            try:
+                self.after_cancel(self._archive_save_after_id)
+            except Exception:
+                pass
+        self._archive_save_after_id=self.after(300,self._save_archive_paths)
+
+    def _save_archive_paths(self):
+        self._archive_save_after_id=None
+        if not self.selected_project:
+            return
+        self.prefs.setdefault(self.selected_project,{})
+        self.prefs[self.selected_project]["archive_bundle"]=self.archive_bundle_path_var.get().strip()
+        self.prefs[self.selected_project]["archive_releases"]=self.archive_releases_path_var.get().strip()
+        save_prefs(self.prefs)
+
+    def _get_archive_bundle_path(self,project):
+        custom=self.prefs.get(project,{}).get("archive_bundle","").strip()
+        if custom:
+            return Path(custom)
+        return ARCHIVE_DIR/project/"bundles"/f"{project}.bundle"
+
+    def _get_archive_releases_dir(self,project):
+        custom=self.prefs.get(project,{}).get("archive_releases","").strip()
+        if custom:
+            return Path(custom)
+        return ARCHIVE_DIR/project/"releases"
 
     def _populate_page(self):
         prev_sel=self._preserve_selection or set()
@@ -661,6 +850,8 @@ class DownloadManagerGUI(tk.Tk):
             end=start+ps_int
             page_items=self.filtered_entries[start:end]
         for mid,e in page_items:
+            if not isinstance(e,dict):
+                e={}
             incache=(CACHE_DIR/self.selected_project/"releases"/f"{mid}.manifest").exists()
             marked_set=self.marked.get(self.selected_project,set())
             checkbox="☑" if mid in marked_set else "☐"
@@ -670,7 +861,15 @@ class DownloadManagerGUI(tk.Tk):
             if mid in marked_set:
                 tags=tuple(set(tags)|{"marked"})
             self.tree.insert("",tk.END,iid=mid,values=(
-                checkbox,mid,e.get("version",""),e.get("timestamp",""),human_mb(e.get("size","")),normalize_platform(e),"|".join(e.get("realms",[]) or []),e.get("artifact_type","")
+                checkbox,
+                mid,
+                str(e.get("version") or ""),
+                str(e.get("timestamp") or ""),
+                human_mb(e.get("size")),
+                normalize_platform(e),
+                normalize_architecture(e),
+                ",".join(str(r) for r in (e.get("realms") or []) if r),
+                str(e.get("artifact_type") or "")
             ),tags=tags)
         if prev_sel:
             to_select=[iid for iid in prev_sel if self.tree.exists(iid)]
@@ -711,6 +910,9 @@ class DownloadManagerGUI(tk.Tk):
         p=self.filter_platform.get().strip()
         if p:
             patterns["platform"]=[tok.strip().lower() for tok in re.split(r'[,\|;]',p) if tok.strip()]
+        arch=self.filter_architecture.get().strip()
+        if arch:
+            patterns["architecture"]=[tok.strip().lower() for tok in re.split(r'[,\|;]',arch) if tok.strip()]
         r=self.filter_realms.get().strip()
         if r:
             patterns["realms"]=[tok.strip().lower() for tok in re.split(r'[,\|;]',r) if tok.strip()]
@@ -719,14 +921,18 @@ class DownloadManagerGUI(tk.Tk):
             patterns["artifact"]=[tok.strip().lower() for tok in re.split(r'[,\|;]',a) if tok.strip()]
         filtered=[]
         for mid,e in entries:
+            if not isinstance(e,dict):
+                e={}
+            dt_parsed=parse_timestamp(e.get("timestamp"))
             fields={
-                "version":str(e.get("version","")),
-                "timestamp":str(e.get("timestamp","")),
-                "year":(parse_timestamp(e.get("timestamp","")).year if parse_timestamp(e.get("timestamp","")) else ""),
-                "size":human_mb(e.get("size","")),
+                "version":str(e.get("version") or ""),
+                "timestamp":str(e.get("timestamp") or ""),
+                "year":(dt_parsed.year if dt_parsed else ""),
+                "size":human_mb(e.get("size")),
                 "platform":normalize_platform(e),
-                "artifact":str(e.get("artifact_type","")),
-                "realms":"|".join(e.get("realms",[]) or [])
+                "architecture":normalize_architecture(e),
+                "artifact":str(e.get("artifact_type") or ""),
+                "realms":",".join(str(x) for x in (e.get("realms") or []) if x)
             }
             ok=True
             if "version" in patterns:
@@ -746,7 +952,7 @@ class DownloadManagerGUI(tk.Tk):
                     unit=unit.upper()
                     bytes_threshold=int(num*(1024**2 if unit=="MB" else 1024**3))
                     try:
-                        entry_bytes=int(e.get("size",0))
+                        entry_bytes=int(e.get("size") or 0)
                     except Exception:
                         entry_bytes=0
                     if op==">":
@@ -764,6 +970,10 @@ class DownloadManagerGUI(tk.Tk):
                 plats=[p.strip().lower() for p in fields["platform"].split(",") if p.strip()]
                 if not any(tok in plats for tok in patterns["platform"]):
                     ok=False
+            if ok and "architecture" in patterns:
+                archs=[x.strip().lower() for x in fields["architecture"].split(",") if x.strip()]
+                if not any(tok in archs for tok in patterns["architecture"]):
+                    ok=False
             if ok and "artifact" in patterns:
                 if not any(tok in fields["artifact"].lower() for tok in patterns["artifact"]):
                     ok=False
@@ -777,25 +987,37 @@ class DownloadManagerGUI(tk.Tk):
         rev=self.sort_state.get("reverse",True)
         def sort_key(item):
             mid,ent=item
+            if not isinstance(ent,dict):
+                ent={}
             if col=="Timestamp":
-                dt=parse_timestamp(ent.get("timestamp",""))
-                return dt or datetime.min
+                dt=parse_timestamp(ent.get("timestamp"))
+                return (1,dt) if dt is not None else (0,datetime.min)
             if col=="Version":
-                return ent.get("version","")
+                val=str(ent.get("version") or "")
+                return (1,val.lower()) if val else (0,"")
             if col=="Size":
+                raw_sz=ent.get("size")
+                if raw_sz in (None,""):
+                    return (0,0)
                 try:
-                    return int(ent.get("size",0))
+                    return (1,int(raw_sz))
                 except Exception:
-                    return 0
+                    return (0,0)
             if col=="Platform":
-                return normalize_platform(ent)
+                val=normalize_platform(ent)
+                return (1,val.lower()) if val and val!="unknown" else (0,"")
+            if col=="Architecture":
+                val=normalize_architecture(ent)
+                return (1,val.lower()) if val else (0,"")
             if col=="ArtifactType":
-                return ent.get("artifact_type","")
+                val=str(ent.get("artifact_type") or "")
+                return (1,val.lower()) if val else (0,"")
             if col=="ManifestID":
-                return mid
+                return (1,str(mid or "").lower())
             if col=="Realms":
-                return "|".join(ent.get("realms",[]) or [])
-            return ent.get("timestamp","")
+                val=",".join(str(x) for x in (ent.get("realms") or []) if x)
+                return (1,val.lower()) if val else (0,"")
+            return (0,"")
         filtered.sort(key=sort_key,reverse=rev)
         self.filtered_entries=filtered
         self.prefs.setdefault(self.selected_project,{})
@@ -804,10 +1026,12 @@ class DownloadManagerGUI(tk.Tk):
             "year":self.filter_year.get().strip(),
             "size":self.filter_size.get().strip(),
             "platform":self.filter_platform.get().strip(),
+            "architecture":self.filter_architecture.get().strip(),
             "realms":self.filter_realms.get().strip(),
             "artifact":self.filter_artifact.get().strip(),
         })
         self.prefs["multithreaded"]=self.multithread_var.get()
+        self.prefs["use_cache"]=self.use_cache_var.get()
         self.prefs["page_size"]=self.page_size.get()
         save_prefs(self.prefs)
         self.current_page=1
@@ -857,6 +1081,19 @@ class DownloadManagerGUI(tk.Tk):
                 unique_plats.add(tok)
         values=sorted(unique_plats)
         self._open_multi_choice_popup("Platform(s)",values,self.filter_platform)
+
+    def _open_architecture_popup(self):
+        if not self.selected_project:
+            return
+        unique_archs=set()
+        for _, e in self.catalog.get(self.selected_project,{}).items():
+            if not isinstance(e,dict):
+                continue
+            arch_field=normalize_architecture(e)
+            for tok in [a.strip() for a in arch_field.split(",") if a.strip()]:
+                unique_archs.add(tok)
+        values=sorted(unique_archs)
+        self._open_multi_choice_popup("Architecture",values,self.filter_architecture)
 
     def _open_artifact_popup(self):
         if not self.selected_project:
@@ -994,6 +1231,7 @@ class DownloadManagerGUI(tk.Tk):
             self.prefs.setdefault(self.selected_project,{})
             self.prefs[self.selected_project]["notes"]=notes
             self.prefs["multithreaded"]=self.multithread_var.get()
+            self.prefs["use_cache"]=self.use_cache_var.get()
             self.prefs["page_size"]=self.page_size.get()
             save_prefs(self.prefs)
             self._log(f"Notes saved for project {self.selected_project}.")
@@ -1023,12 +1261,13 @@ class DownloadManagerGUI(tk.Tk):
 
     def _gather_languages_for_manifests(self,project,mids,dest_base):
         langs=set()
+        releases_dir=(self._get_archive_releases_dir(project) if dest_base==ARCHIVE_DIR else dest_base/project/"releases")
         for mid in mids:
             meta=CACHE_DIR/project/"metadata"/f"{mid}.txt"
             if not meta.exists():
-                mpath=dest_base/project/"releases"/f"{mid}.manifest"
+                mpath=releases_dir/f"{mid}.manifest"
                 if not mpath.exists():
-                    mpath=download_manifest(project,mid,dest_base=dest_base)
+                    mpath=download_manifest(project,mid,dest_base=CACHE_DIR)
                 if mpath and mpath.exists() and RMAN_LS.exists():
                     lines=run_rman_ls_cmd(mpath)
                     if lines:
@@ -1089,11 +1328,21 @@ class DownloadManagerGUI(tk.Tk):
         for v in vars.values():
             v.trace_add("write",lambda *a:sync_from_checkboxes())
         entry_var.trace_add("write",sync_from_entry)
+        cancelled={"value":False}
+        def on_apply():
+            popup.destroy()
+        def on_cancel():
+            cancelled["value"]=True
+            popup.destroy()
+        popup.protocol("WM_DELETE_WINDOW",on_cancel)
         btns=ttk.Frame(popup); btns.pack(pady=6)
-        ttk.Button(btns,text="Apply",command=lambda:popup.destroy()).pack(side=tk.LEFT,padx=6)
-        ttk.Button(btns,text="Cancel",command=lambda:(entry_var.set(""),popup.destroy())).pack(side=tk.LEFT,padx=6)
+        ttk.Button(btns,text="Apply",command=on_apply).pack(side=tk.LEFT,padx=6)
+        ttk.Button(btns,text="Cancel",command=on_cancel).pack(side=tk.LEFT,padx=6)
         self.wait_window(popup)
+        if cancelled["value"]:
+            return None
         return entry_var.get().strip()
+
 
     def _on_run_rman_dl(self):
         project=self.selected_project
@@ -1118,21 +1367,26 @@ class DownloadManagerGUI(tk.Tk):
         if file_filter is None:
             return
         multithreaded=self.multithread_var.get()
+        use_cache=self.use_cache_var.get()
         self._abort_all_requested=False
         self._abort_current_requested=False
 
         def worker():
+            releases_dir=(self._get_archive_releases_dir(project) if mode=="archive" else CACHE_DIR/project/"releases")
+            archive_bundle=(self._get_archive_bundle_path(project) if mode=="archive" else None)
             self._log("Estimating sizes (using metadata / rman-ls where available)...")
+            
             per=[]
             total=0
             missing=[]
             for mid in mids:
                 size=compute_manifest_size_from_metadata(project,mid,selected_langs=lang_input or None,file_filter_regex=file_filter or None)
                 if size is None:
-                    mpath=dest_base/project/"releases"/f"{mid}.manifest"
+                    mpath=releases_dir/f"{mid}.manifest"
                     if not mpath.exists():
                         self._log(f"Downloading manifest {mid} for size estimation...")
-                        mpath=download_manifest(project,mid,dest_base=dest_base)
+                        mpath=download_manifest(project,mid,dest_base=CACHE_DIR)
+
                     if mpath and mpath.exists() and RMAN_LS.exists():
                         lines=run_rman_ls_cmd(mpath,filter_lang=lang_input or None,filter_path=file_filter or None)
                         if lines:
@@ -1159,8 +1413,14 @@ class DownloadManagerGUI(tk.Tk):
                 if missing:
                     display_text += "\n\nNote: Some manifests had missing metadata and were excluded from the estimate."
 
-            confirm = messagebox.askyesno("Confirm rman-dl", display_text + "\n\nProceed to run rman-dl for these manifests?")
-            if not confirm:
+            confirm_event=threading.Event()
+            confirm_result={"ok":False}
+            def _ask_confirm():
+                confirm_result["ok"]=messagebox.askyesno("Confirm rman-dl", display_text + "\n\nProceed to run rman-dl for these manifests?")
+                confirm_event.set()
+            self.after(0,_ask_confirm)
+            confirm_event.wait()
+            if not confirm_result["ok"]:
                 self._log("rman-dl cancelled by user.")
                 return
             self._log("Starting rman-dl processes (sequential, one manifest at a time)...")
@@ -1168,10 +1428,10 @@ class DownloadManagerGUI(tk.Tk):
                 if self._abort_all_requested:
                     self._log("Abort (All) requested; stopping queued rman-dl jobs.")
                     break
-                mpath=dest_base/project/"releases"/f"{mid}.manifest"
+                mpath=releases_dir/f"{mid}.manifest"
                 if not mpath.exists():
                     self._log(f"Downloading manifest {mid} before rman-dl...")
-                    mpath=download_manifest(project,mid,dest_base=dest_base)
+                    mpath=download_manifest(project,mid,dest_base=CACHE_DIR)
                     if not mpath:
                         self._log(f"[Warn] Manifest {mid} not found; skipping rman-dl.")
                         continue
@@ -1183,7 +1443,7 @@ class DownloadManagerGUI(tk.Tk):
                 outdir.mkdir(parents=True,exist_ok=True)
                 try:
                     self._log(f"Starting rman-dl for {mid} (multithreaded={multithreaded})...")
-                    proc=run_rman_dl_cmd(project,mpath,outdir,langs=lang_input or None,file_filter=file_filter or None,mode=mode,multithreaded=multithreaded)
+                    proc=run_rman_dl_cmd(project,mpath,outdir,langs=lang_input or None,file_filter=file_filter or None,mode=mode,multithreaded=multithreaded,use_cache=use_cache,archive_bundle_path=archive_bundle)
                     self.running_procs.append(proc)
                     self._stream_proc_to_log(proc,mid)
                     while True:
@@ -1229,10 +1489,13 @@ class DownloadManagerGUI(tk.Tk):
         threading.Thread(target=worker,daemon=True).start()
 
     def _stream_proc_to_log(self,proc,mid):
+        ansi_re=re.compile(r'\x1b\[[0-9;]*[A-Za-z]')
         def reader():
             try:
                 for line in proc.stdout:
-                    self._log(f"[{mid}] {line.rstrip()}")
+                    clean_line=ansi_re.sub("",line).strip()
+                    if clean_line:
+                        self._log(f"[{mid}] {clean_line}")
                 proc.wait()
                 self._log(f"[{mid}] Process exited with code {proc.returncode}")
             except Exception as ex:
@@ -1313,11 +1576,14 @@ class DownloadManagerGUI(tk.Tk):
         def worker():
             self._set_status("Refreshing cache info...")
             count,size,bundle=self._compute_cache_info(project)
-            self.cache_count_var.set(f"Manifests: {count}")
-            self.cache_size_var.set(f"Cache size: {human_mb(size)}")
-            self.cache_bundle_var.set(f"Bundle: {'present' if bundle else '(none)'}")
-            self._set_status("Cache info updated.")
+            def _apply():
+                self.cache_count_var.set(f"Manifests: {count}")
+                self.cache_size_var.set(f"Cache size: {human_mb(size)}")
+                self.cache_bundle_var.set(f"Bundle: {'present' if bundle else '(none)'}")
+                self._set_status("Cache info updated.")
+            self.after(0,_apply)
         threading.Thread(target=worker,daemon=True).start()
+
 
     def _clear_cache_for_project(self):
         project=self.selected_project
@@ -1347,6 +1613,9 @@ class DownloadManagerGUI(tk.Tk):
 
     def _autosize_columns(self):
         cols=self.tree["columns"]
+        max_col_widths={
+            "Download":75,"ManifestID":150,"Version":180,"Timestamp":170,"Size":100,"Platform":140,"Architecture":120,"Realms":160,"ArtifactType":150,
+        }
         for c in cols:
             max_text_len=len(c)
             for i,iid in enumerate(self.tree.get_children()):
@@ -1356,20 +1625,32 @@ class DownloadManagerGUI(tk.Tk):
                 l=len(str(val))
                 if l>max_text_len:
                     max_text_len=l
-            neww=max(self._col_min_widths.get(c,80),int(max_text_len*self._char_width*0.95)+20)
+            raw_w=int(max_text_len*self._char_width*0.95)+20
+            min_w=self._col_min_widths.get(c,80)
+            cap_w=max_col_widths.get(c,220)
+            neww=max(min_w,min(raw_w,cap_w))
             try:
                 self.tree.column(c,width=neww)
             except Exception:
                 pass
 
     def _on_window_resize(self,event):
-        self.after(150,self._autosize_columns)
+        if event.widget is not self:
+            return
+        if hasattr(self,"_resize_after_id") and self._resize_after_id:
+            try:
+                self.after_cancel(self._resize_after_id)
+            except Exception:
+                pass
+        self._resize_after_id=self.after(150,self._autosize_columns)
         # do not save geometry or sash positions here (reverted)
 
     def _load_window_prefs(self):
         # only restore simple prefs: multithreaded and page_size; do not restore geometry/sashes
         mt=self.prefs.get("multithreaded",False)
         self.multithread_var.set(mt)
+        uc=self.prefs.get("use_cache",True)
+        self.use_cache_var.set(uc)
         ps=self.prefs.get("page_size",100)
         self.page_size.set(str(ps))
 
@@ -1377,6 +1658,7 @@ class DownloadManagerGUI(tk.Tk):
         # only persist minimal prefs
         try:
             self.prefs["multithreaded"]=self.multithread_var.get()
+            self.prefs["use_cache"]=self.use_cache_var.get()
             self.prefs["page_size"]=self.page_size.get()
             save_prefs(self.prefs)
         except Exception:
@@ -1386,9 +1668,13 @@ class DownloadManagerGUI(tk.Tk):
         try:
             if self._notes_save_after_id:
                 self.after_cancel(self._notes_save_after_id)
-                self._save_project_notes()
-            else:
-                self._save_project_notes()
+            self._save_project_notes()
+        except Exception:
+            pass
+        try:
+            if hasattr(self,"_archive_save_after_id") and self._archive_save_after_id:
+                self.after_cancel(self._archive_save_after_id)
+            self._save_archive_paths()
         except Exception:
             pass
         try:
